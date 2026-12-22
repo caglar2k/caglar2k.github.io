@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="tr" data-lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>İzmir 3D | Çağlar Tükel</title>
+<meta name="description" content="İzmir'in gezilebilir 3 boyutlu kabartma haritası: günün saatine ve tarihe göre gerçek zamanlı güneş ışığı ve gölgeler.">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@500;600&family=Source+Sans+3:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/izmir-3d.css">
+</head>
+<body class="tam">
+<header class="top"><a class="brand" href="index.html">Çağlar Tükel</a>
+<nav class="main" aria-label="Menu"><a href="index.html"><span lang="tr">Ana sayfa</span><span lang="en">Home</span></a><a href="about.html"><span lang="tr">Özgeçmiş</span><span lang="en">About</span></a><a href="baraj.html"><span lang="tr">Baraj Verisi</span><span lang="en">Dam data</span></a><a href="izmir-3d.html" aria-current="page"><span lang="tr">İzmir 3D</span><span lang="en">İzmir 3D</span></a><a href="contact.html"><span lang="tr">İletişim</span><span lang="en">Contact</span></a>
+<span class="lang" role="group" aria-label="Language / Dil"><button type="button" data-set="tr" aria-pressed="true">TR</button><button type="button" data-set="en" aria-pressed="false">EN</button></span></nav></header>
+<main style="padding:0">
+<section id="sahne3d" data-gece="0" aria-label="İzmir 3D">
+<canvas id="tuval"></canvas>
+<div id="etiketler" aria-hidden="true"></div>
+<h1>İzmir</h1>
+<p id="durum" role="status"></p>
+<details id="panel" class="kutu" open><summary><span lang="tr">Katmanlar</span><span lang="en">Layers</span></summary><div class="ic">
+<div class="ortuKutu"><label><input type="checkbox" id="ortu"><i class="coklu"></i><span lang="tr">Arazi örtüsü (CORINE)</span><span lang="en">Land cover (CORINE)</span></label>
+<p id="ortuHata" role="alert" hidden></p>
+<div id="ortuAlt" hidden>
+<label for="ortuYil"><span lang="tr">Yıl</span><span lang="en">Year</span><output id="ortuYazi" for="ortuYil"></output></label>
+<input type="range" id="ortuYil" min="0" max="4" step="1" value="4"><div id="ortuYillar"></div>
+<label><input type="checkbox" id="degisim"><span lang="tr">1990’a göre değişeni göster</span><span lang="en">Show change since 1990</span></label>
+<label for="ortuOpak"><span lang="tr">Opaklık</span><span lang="en">Opacity</span></label><input type="range" id="ortuOpak" min="0" max="100" value="100">
+<p class="baslik"><span lang="tr">İl alanındaki pay</span><span lang="en">Share of the province</span></p><ul id="ortuLejant"></ul>
+</div></div>
+<div class="ortuKutu"><label for="seviye"><span lang="tr">Deniz seviyesi</span><span lang="en">Sea level</span><output id="seviyeYazi" for="seviye">0 m</output></label>
+<input type="range" id="seviye" min="0" max="70" step="1" value="0"><div class="dugmeler"><button type="button" data-sev="0">0</button><button type="button" data-sev="5">5</button><button type="button" data-sev="10">10</button><button type="button" data-sev="25">25</button><button type="button" data-sev="50">50</button><button type="button" data-sev="70">70</button></div>
+<p id="sevHata" role="alert" hidden></p>
+<div id="sevAlt" hidden><p id="sevUyari"><span lang="tr">5 m’nin altında harita güvenilir değil: yükseklik verisinin hatası 2–3 m.</span><span lang="en">Below 5 m this map is not reliable: the elevation data has an error of 2–3 m.</span></p><ul id="sevListe"></ul>
+<p class="baslik"><span lang="tr">Gösterim amaçlıdır, tahmin değildir.</span><span lang="en">For illustration, not a forecast.</span></p></div></div>
+<ul id="katmanlar"></ul>
+<div class="ayrac"><label><input type="checkbox" id="isimler" checked><span lang="tr">İlçe isimleri</span><span lang="en">District names</span></label>
+<label><input type="checkbox" id="koyu" checked><span lang="tr">İl dışını koyulaştır</span><span lang="en">Darken outside the province</span></label></div>
+<div class="ayrac"><label for="kalinlik"><span lang="tr">Çizgi kalınlığı</span><span lang="en">Line width</span><output id="kalinlikYazi" for="kalinlik">%100</output></label><input type="range" id="kalinlik" min="50" max="250" step="10" value="100" style="width:100%;margin:0"></div>
+<div class="ayrac"><label for="abarti"><span lang="tr">Düşey abartı</span><span lang="en">Vertical exaggeration</span><output id="abartiYazi" for="abarti"></output></label><input type="range" id="abarti" min="1" max="8" step="1" value="6" style="width:100%;margin:0"></div>
+<div class="ayrac" id="yukLejant"><span lang="tr">Yükseklik</span><span lang="en">Elevation</span><div class="skala"></div><div><span>0 m</span><span>2100 m</span></div></div>
+<button type="button" class="dgm" id="sifirla"><span lang="tr">Görünümü sıfırla</span><span lang="en">Reset view</span></button>
+</div></details>
+<div id="pim" hidden></div>
+<div id="kart" class="kutu" role="status" hidden><button type="button" id="kartKapat" aria-label="Kapat / Close">×</button><h2 id="kartAd"></h2><dl id="kartIc"></dl></div>
+<div id="gunes" class="kutu">
+<div class="saatk"><button type="button" id="oynat" aria-pressed="false"><svg class="o" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 1.5v15L16 9z"/></svg><svg class="d" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 2h4v14H3zM11 2h4v14h-4z"/></svg></button><span id="saatYazi">--:--</span></div>
+<div class="ray"><svg id="egri" viewBox="0 0 1000 84" preserveAspectRatio="none" aria-hidden="true"></svg><input type="range" id="saat" min="0" max="1439" step="1"><span id="nokta"></span></div>
+<div class="tarihk"><button type="button" class="dgm" id="simdi"><span lang="tr">Şimdi</span><span lang="en">Now</span></button><input type="date" id="tarih" min="1950-01-01" max="2099-12-31" aria-label="Tarih / Date">
+<button type="button" class="dgm" data-gun="03-20"><span lang="tr">20 Mart</span><span lang="en">20 March</span></button><button type="button" class="dgm" data-gun="06-21"><span lang="tr">21 Haziran</span><span lang="en">21 June</span></button><button type="button" class="dgm" data-gun="12-21"><span lang="tr">21 Aralık</span><span lang="en">21 December</span></button>
+<dl id="bilgi"></dl></div>
+</div>
+</section>
+<div class="aciklama">
+<h2><span lang="tr">Harita hakkında</span><span lang="en">About this map</span></h2>
+<p><span lang="tr">Güneşin konumu İzmir merkezi (38,42° K, 27,14° D) için seçtiğiniz tarih ve saate göre hesaplanır; saatler Türkiye saatidir (UTC+3). Gölgeler tarayıcınızda anlık çizilir. Yükseklikler varsayılan olarak 6 kat abartılıdır (<i>vertical exaggeration</i>), bu yüzden gölgeler gerçekte olduğundan uzundur. Deniz rengi kıyıya uzaklığı gösterir, derinliği değil. Gece ışıkları yerleşim alanı katmanından üretilmiş bir görsel etkidir, ölçüm değildir.</span><span lang="en">The sun's position is calculated for central İzmir (38.42° N, 27.14° E) at the date and time you choose, in Türkiye time (UTC+3). Shadows are drawn live in your browser. Heights are exaggerated 6 times by default, so shadows are longer than in reality. Sea colour shows distance from the coast, not depth. Night lights are a visual effect made from the built-up area layer, not a measurement.</span></p>
+<p><span lang="tr">Haritada bir noktaya tıklayınca yüksekliği, ilçesi ve arazi örtüsü geçmişi görünür. Arazi örtüsü CORINE'in 100 m verisidir; en küçük haritalama birimi 25 hektardır, daha küçük alanlar görünmez. Yıllar arasındaki farkın bir kısmı gerçek değişim değil, sınıflandırma yönteminin yenilenmesidir; bu etki özellikle 1990 ile 2006 arasında belirgindir.</span><span lang="en">Click a point on the map to see its elevation, district and land cover history. Land cover is CORINE 100 m data with a minimum mapping unit of 25 hectares, so smaller areas are not shown. Part of the difference between years comes from revised classification methods, not real change, especially between 1990 and 2006.</span></p>
+<p><span lang="tr">Deniz seviyesi kaydırıcısı, seçilen yükselmede denize kesintisiz bağlı kalan alçak alanları gösterir. Dalga, fırtına kabarması, kıyı setleri ve zemin çökmesi hesaba katılmaz. <a href="https://www.ipcc.ch/report/ar6/syr/figures/figure-3-4">IPCC’nin</a> en yüksek salım senaryosunda 2100 için olası yükselme 0,63–1,01 m’dir; bu fark, haritadaki yükseklik verisinin alçak kıyıdaki 2–3 m’lik hatasından küçüktür ve burada güvenle gösterilemez. 70 m, yeryüzündeki <a href="https://www.usgs.gov/faqs/how-would-sea-level-change-if-glaciers-melted">bütün buzulların erimesine</a> karşılık gelen uç durumdur. Harita planlama kararı için kullanılmamalıdır.</span><span lang="en">The sea level slider shows low-lying land that stays connected to the sea at the chosen rise. It leaves out waves, storm surge, coastal defences and land subsidence. Under the highest emissions scenario of the <a href="https://www.ipcc.ch/report/ar6/syr/figures/figure-3-4">IPCC</a>, the likely rise by 2100 is 0.63–1.01 m; that is smaller than the 2–3 m error of this elevation data on the low coast, so it cannot be shown reliably here. 70 m is the extreme case in which <a href="https://www.usgs.gov/faqs/how-would-sea-level-change-if-glaciers-melted">all glaciers on Earth</a> have melted. Do not use this map for planning decisions.</span></p>
+<p class="kaynak"><span lang="tr">Kaynaklar: yükseklik NASA SRTM v3 ve Copernicus GLO-30 DEM; ağ 120 m, yüzey ayrıntısı 60 m. Nüfus: TÜİK ADNKS, 31 Aralık 2024. Arazi örtüsü: Copernicus CORINE Land Cover 1990, 2000, 2006, 2012, 2018. Yerleşim alanı ve göller: CORINE 2018; yerleşim alanı sanayi, liman, havaalanı, maden ve kentsel yeşil alanları da içerir. İl ve ilçe sınırları: İzmir Büyükşehir Belediyesi. Akarsular yükseklik verisinden hesaplanan olası akış yollarıdır.</span><span lang="en">Sources: elevation from NASA SRTM v3 and the Copernicus GLO-30 DEM; 120 m mesh, 60 m surface detail. Population: TurkStat ABPRS, 31 December 2024. Land cover: Copernicus CORINE Land Cover 1990, 2000, 2006, 2012, 2018. Built-up area and lakes: CORINE 2018; built-up area also covers industry, ports, airports, mines and urban green space. Province and district boundaries: İzmir Metropolitan Municipality. Rivers are likely flow paths calculated from the elevation data.</span></p>
+</div>
+</main>
+<footer class="bot"><p><span lang="tr">Bu kişisel bir web sitesidir ve İzmir Büyükşehir Belediyesi'nin resmî görüşlerini yansıtmaz.</span><span lang="en">This is a personal website and does not reflect the official views of İzmir Metropolitan Municipality.</span></p><p>© 2026 Çağlar Tükel</p></footer>
+<script src="assets/site.js"></script>
+<script src="assets/izmir-3d.js"></script>
+</body>
+</html>

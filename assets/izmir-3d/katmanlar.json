@@ -1,0 +1,6 @@
+[
+ {"id":"su","alan":"g","cizgi":["akarsu","gol"],"renk":"#153f92","opaklik":1,"acik":true,"tr":"Akarsular ve göller","en":"Rivers and lakes"},
+ {"id":"yerlesim","alan":"r","cizgi":["kentsel"],"renk":"#e0452f","opaklik":0.85,"acik":true,"tr":"Yerleşim alanı","en":"Built-up area"},
+ {"id":"ilce","cizgi":["ilce"],"renk":"#a8001c","kalinlik":1.4,"kesik":true,"opaklik":1,"acik":true,"tr":"İlçe sınırları","en":"District boundaries"},
+ {"id":"il","cizgi":["il"],"renk":"#ffffff","kilif":"#22333b","kesik":true,"opaklik":1,"acik":true,"tr":"İl sınırı","en":"Province boundary"}
+]
