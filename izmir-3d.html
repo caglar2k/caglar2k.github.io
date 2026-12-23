@@ -7,13 +7,20 @@
 <meta name="description" content="İzmir'in gezilebilir 3 boyutlu kabartma haritası: günün saatine ve tarihe göre gerçek zamanlı güneş ışığı ve gölgeler.">
 <meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@500;600&family=Source+Sans+3:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=202612231450">
-<link rel="stylesheet" href="assets/izmir-3d.css?v=202612231450">
+<link rel="stylesheet" href="assets/style.css?v=202612231600">
+<link rel="stylesheet" href="assets/izmir-3d.css?v=202612231600">
 </head>
 <body class="tam">
 <header class="top"><a class="brand" href="index.html">Çağlar Tükel</a>
-<nav class="main" aria-label="Menu"><a href="index.html"><span lang="tr">Ana sayfa</span><span lang="en">Home</span></a><a href="about.html"><span lang="tr">Özgeçmiş</span><span lang="en">About</span></a><a href="baraj.html"><span lang="tr">Baraj Verisi</span><span lang="en">Dam data</span></a><a href="izmir-3d.html" aria-current="page"><span lang="tr">İzmir 3D</span><span lang="en">İzmir 3D</span></a><a href="contact.html"><span lang="tr">İletişim</span><span lang="en">Contact</span></a>
-<span class="lang" role="group" aria-label="Language / Dil"><button type="button" data-set="tr" aria-pressed="true">TR</button><button type="button" data-set="en" aria-pressed="false">EN</button></span></nav></header>
+<nav class="main" id="menu" aria-label="Menu">
+<a href="index.html"><span lang="tr">Ana sayfa</span><span lang="en">Home</span></a>
+<a href="about.html"><span lang="tr">Özgeçmiş</span><span lang="en">About</span></a>
+<div class="grp"><button type="button" aria-expanded="false" aria-controls="m-iklim"><span lang="tr">İklim Çalışmaları</span><span lang="en">Climate Work</span></button><div class="sub" id="m-iklim"><a href="baraj.html"><span lang="tr">Baraj Verisi</span><span lang="en">Dam data</span></a></div></div>
+<div class="grp" data-current><button type="button" aria-expanded="false" aria-controls="m-harita"><span lang="tr">Haritalar</span><span lang="en">Maps</span></button><div class="sub" id="m-harita"><a href="izmir-3d.html" aria-current="page"><span lang="tr">İzmir 3D</span><span lang="en">İzmir 3D</span></a></div></div>
+<a href="contact.html"><span lang="tr">İletişim</span><span lang="en">Contact</span></a>
+</nav>
+<span class="lang" role="group" aria-label="Language / Dil"><button type="button" data-set="tr" aria-pressed="true">TR</button><button type="button" data-set="en" aria-pressed="false">EN</button></span>
+<button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu"><span lang="tr">Menü</span><span lang="en">Menu</span></button></header>
 <main style="padding:0">
 <section id="sahne3d" data-gece="0" aria-label="İzmir 3D">
 <canvas id="tuval"></canvas>
@@ -67,7 +74,7 @@
 </div>
 </main>
 <footer class="bot"><p><span lang="tr">Bu kişisel bir web sitesidir ve İzmir Büyükşehir Belediyesi'nin resmî görüşlerini yansıtmaz.</span><span lang="en">This is a personal website and does not reflect the official views of İzmir Metropolitan Municipality.</span></p><p>© 2026 Çağlar Tükel</p></footer>
-<script src="assets/site.js?v=202612231450"></script>
+<script src="assets/site.js?v=202612231600"></script>
 <script src="assets/izmir-3d.js?v=202612231450"></script>
 </body>
 </html>

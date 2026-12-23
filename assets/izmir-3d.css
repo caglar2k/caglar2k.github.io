@@ -142,8 +142,4 @@ body.tam footer.bot{max-width:1040px;margin:24px auto 0;padding-inline:16px}
 }
 @media (max-width:760px){
   #kart{max-height:42%}
-  body.tam header.top{position:relative}
-  body.tam nav.main{gap:0 13px}
-  body.tam nav.main a{font-size:.88rem}
-  body.tam .lang{position:absolute;right:16px;top:5px}
 }
