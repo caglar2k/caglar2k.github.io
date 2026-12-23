@@ -1,0 +1,23 @@
+/* Kıyı ve zaman sayfası */
+main{padding-block:40px 0}
+.lead{margin:16px 0 28px;max-width:66ch}
+.harita{max-width:1400px;margin:0 auto}
+.harita iframe{display:block;width:100%;height:min(780px,88vh);min-height:600px;border:1px solid var(--line);background:var(--surface)}
+.alt{padding-bottom:64px}
+.donem{list-style:none;margin:20px 0 0;padding:0}
+.donem li{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:4px 24px;padding:18px 0;border-top:1px solid var(--line)}
+.donem h3{font-size:1.12rem;margin-bottom:6px}
+.donem p{margin:0;max-width:66ch}
+.donem .kn{margin-top:6px}
+.kn{color:var(--muted);font-size:.94rem}
+.yil{justify-self:start;align-self:start;font:600 .95rem var(--f-mono);color:var(--accent);background:none;border:1px solid var(--line);border-radius:6px;padding:5px 10px;cursor:pointer;white-space:nowrap}
+.yil:hover{border-color:var(--accent);background:var(--surface)}
+section.block.genis{grid-template-columns:minmax(0,1fr)}
+.tablo{overflow-x:auto}
+.tablo table{border-collapse:collapse;width:100%;min-width:760px;font-size:.96rem;line-height:1.45}
+.tablo th,.tablo td{text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-top:1px solid var(--line)}
+.tablo thead th{color:var(--muted);font-weight:600;border-top:0}
+.tablo tbody th{width:22%}
+.kaynakca{margin:0;padding-left:1.6em}
+.kaynakca li{margin-bottom:12px;overflow-wrap:anywhere}
+@media (max-width:820px){.harita iframe{height:92vh;min-height:640px}.donem li{grid-template-columns:minmax(0,1fr)}}
