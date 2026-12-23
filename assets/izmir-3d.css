@@ -109,10 +109,10 @@ body.tam footer.bot{max-width:1040px;margin:24px auto 0;padding-inline:16px}
 #panel .grup{margin:4px 0 2px;font-weight:700}
 #panel i.rampa{background:linear-gradient(90deg,var(--g))}
 .lej{margin:2px 0 8px 26px;font-size:.8rem;color:var(--s)}
-.lej .bar{height:10px;border-radius:2px;background:linear-gradient(90deg,var(--g))}
+.lej .bar{display:flex;height:12px;border-radius:2px;overflow:hidden;border:1px solid var(--c)}
+.lej .bar b{flex:1}
 .lej .ol{position:relative;height:18px;font-variant-numeric:tabular-nums}
-.lej .ol span{position:absolute;transform:translateX(-50%)}
-.lej .ol span:last-child{transform:translateX(-85%)}
+.lej .ol span{position:absolute;transform:translateX(-50%);white-space:nowrap}
 .lej small{display:block;font-size:.8rem;line-height:1.35}
 #mahAdlari{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 #mahAdlari span{position:absolute;left:0;top:0;font:600 12px/1 var(--f-body);color:#14202a;white-space:nowrap;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff,0 0 4px #fff}
