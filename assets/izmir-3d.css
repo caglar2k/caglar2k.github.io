@@ -105,6 +105,17 @@ body.tam footer.bot{max-width:1040px;margin:24px auto 0;padding-inline:16px}
 #pim{position:absolute;left:-8px;top:-8px;width:16px;height:16px;border-radius:50%;border:3px solid #22333b;background:#ffd23f;pointer-events:none}
 #sahne3d [hidden]{display:none}
 @media (max-width:900px){#bilgi{margin-left:0;width:100%}}
+#veriler{list-style:none;margin:0;padding:0}
+#panel .grup{margin:4px 0 2px;font-weight:700}
+#panel i.rampa{background:linear-gradient(90deg,var(--g))}
+.lej{margin:2px 0 8px 26px;font-size:.8rem;color:var(--s)}
+.lej .bar{height:10px;border-radius:2px;background:linear-gradient(90deg,var(--g))}
+.lej .ol{position:relative;height:18px;font-variant-numeric:tabular-nums}
+.lej .ol span{position:absolute;transform:translateX(-50%)}
+.lej .ol span:last-child{transform:translateX(-85%)}
+.lej small{display:block;font-size:.8rem;line-height:1.35}
+#mahAdlari{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#mahAdlari span{position:absolute;left:0;top:0;font:600 12px/1 var(--f-body);color:#14202a;white-space:nowrap;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff,0 0 4px #fff}
 /* Telefon (dikey ve yatay): zaman paneli tek satır, tarih ve güneş bilgisi istenince açılır */
 @media (max-width:760px),(max-height:520px){
   body.tam header.top{padding-block:6px;gap:2px 12px}
@@ -130,6 +141,7 @@ body.tam footer.bot{max-width:1040px;margin:24px auto 0;padding-inline:16px}
   #atif{font-size:.72rem;padding:2px 6px;bottom:calc(100% + 3px)}
 }
 @media (max-width:760px){
+  #kart{max-height:42%}
   body.tam header.top{position:relative}
   body.tam nav.main{gap:0 13px}
   body.tam nav.main a{font-size:.88rem}
