@@ -78,6 +78,16 @@ section.block > h2{padding-top:4px}
 .links a:hover b{text-decoration:underline; text-underline-offset:3px}
 .links .d{color:var(--muted)}
 .links .h{text-align:right; font-family:var(--f-mono); font-size:.88rem; color:var(--muted)}
+.formblock{margin-top:56px; max-width:620px}
+.formblock label{display:block; margin:20px 0 6px; font-weight:600}
+.formblock input[type=text],.formblock input[type=email],.formblock textarea{display:block; width:100%; font:inherit; color:var(--fg); background:var(--surface); border:1px solid var(--muted); border-radius:6px; padding:10px 12px}
+.formblock textarea{resize:vertical}
+.formblock input:focus-visible,.formblock textarea:focus-visible{outline:3px solid var(--accent); outline-offset:1px}
+.formblock .privacy{color:var(--muted); font-size:.92rem; margin:14px 0 18px}
+.formblock .btn{font-family:inherit; font-size:1rem; cursor:pointer}
+.formblock .btn:disabled{opacity:.6; cursor:default}
+#form-status{min-height:1.6em; margin:14px 0 0; font-weight:600}
+#form-status[data-state=error]{color:var(--mark)}
 .note{margin-top:20px; color:var(--muted); font-size:.95rem; max-width:620px}
 footer.bot{border-top:1px solid var(--line); padding-block:24px 36px; color:var(--muted); font-size:.88rem}
 footer.bot p{margin:0 0 6px; max-width:70ch}

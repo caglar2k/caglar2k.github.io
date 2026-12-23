@@ -16,7 +16,7 @@
 <span class="lang" role="group" aria-label="Language / Dil"><button type="button" data-set="tr" aria-pressed="true">TR</button><button type="button" data-set="en" aria-pressed="false">EN</button></span></nav></header>
 <main>
 <div class="pagehead"><p class="coord"><span lang="tr">İletişim</span><span lang="en">Contact</span></p><h1><span lang="tr">İletişim</span><span lang="en">Contact</span></h1></div>
-<p class="lead"><span lang="tr">Bana LinkedIn üzerinden yazabilir, paylaşımlarımı aşağıdaki hesaplardan izleyebilirsiniz.</span><span lang="en">Message me on LinkedIn, or follow what I share on the accounts below.</span></p>
+<p class="lead"><span lang="tr">Bana aşağıdaki formdan veya LinkedIn üzerinden yazabilirsiniz.</span><span lang="en">Write to me with the form below or on LinkedIn.</span></p>
 <ul class="links">
 <li><a href="https://www.linkedin.com/in/caglartukel/" target="_blank" rel="noopener me"><b>LinkedIn</b><span class="d"><span lang="tr">Mesleki profilim ve mesajlaşma</span><span lang="en">Professional profile and messages</span></span><span class="h">in/caglartukel</span></a></li>
 <li><a href="https://www.youtube.com/@CaglarTukel" target="_blank" rel="noopener me"><b>YouTube</b><span class="d"><span lang="tr">Videolarım</span><span lang="en">My videos</span></span><span class="h">@CaglarTukel</span></a></li>
@@ -24,10 +24,30 @@
 <li><a href="https://www.facebook.com/caglar.tukel/" target="_blank" rel="noopener me"><b>Facebook</b><span class="d"><span lang="tr">Facebook profilim</span><span lang="en">My Facebook profile</span></span><span class="h">caglar.tukel</span></a></li>
 <li><a href="https://www.goodreads.com/user/show/98459762-caglar-tukel" target="_blank" rel="noopener me"><b>Goodreads</b><span class="d"><span lang="tr">Kitaplığım</span><span lang="en">My bookshelf</span></span><span class="h">caglar-tukel</span></a></li>
 </ul>
+<section class="formblock" aria-labelledby="form-h">
+<h2 id="form-h"><span lang="tr">Bana yazın</span><span lang="en">Write to me</span></h2>
+<form id="contact-form">
+<label for="f-name"><span lang="tr">Adınız</span><span lang="en">Your name</span></label>
+<input id="f-name" name="name" type="text" autocomplete="name" maxlength="100" required>
+<label for="f-email"><span lang="tr">E-posta adresiniz</span><span lang="en">Your email address</span></label>
+<input id="f-email" name="email" type="email" autocomplete="email" maxlength="200" required>
+<label for="f-msg"><span lang="tr">Mesajınız</span><span lang="en">Your message</span></label>
+<textarea id="f-msg" name="message" rows="7" maxlength="5000" required></textarea>
+<input type="checkbox" name="botcheck" style="display:none" tabindex="-1" aria-hidden="true">
+<p class="privacy"><span lang="tr">Bilgileriniz yalnızca size yanıt vermek için kullanılır ve bana Web3Forms hizmeti aracılığıyla iletilir.</span><span lang="en">Your details are used only to reply to you and reach me through the Web3Forms service.</span></p>
+<button class="btn primary" type="submit"><span lang="tr">Gönder</span><span lang="en">Send</span></button>
+<p id="form-status" role="status">
+<span data-msg="sending" hidden><span lang="tr">Gönderiliyor…</span><span lang="en">Sending…</span></span>
+<span data-msg="ok" hidden><span lang="tr">Mesajınız gönderildi. Teşekkürler.</span><span lang="en">Your message was sent. Thank you.</span></span>
+<span data-msg="error" hidden><span lang="tr">Mesaj gönderilemedi. Lütfen yeniden deneyin veya LinkedIn üzerinden yazın.</span><span lang="en">The message was not sent. Please try again or write to me on LinkedIn.</span></span>
+</p>
+</form>
+</section>
 <p class="note"><span lang="tr">Konum: İzmir, Türkiye</span><span lang="en">Location: İzmir, Türkiye</span></p>
 </main>
 <footer class="bot"><p><span lang="tr">Bu kişisel bir web sitesidir ve İzmir Büyükşehir Belediyesi'nin resmî görüşlerini yansıtmaz.</span><span lang="en">This is a personal website and does not reflect the official views of İzmir Metropolitan Municipality.</span></p><p>© 2026 Çağlar Tükel</p></footer>
 </div>
 <script src="assets/site.js"></script>
+<script src="assets/contact.js"></script>
 </body>
 </html>
