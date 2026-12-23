@@ -31,6 +31,11 @@ body.tam footer.bot{max-width:1040px;margin:24px auto 0;padding-inline:16px}
 #panel input[type=range]:disabled{opacity:.35}
 #panel i{width:14px;height:14px;border-radius:2px;background:var(--r);border:1px solid var(--s);flex:none}
 #panel i.cizgi{height:6px}
+#panel i.osm{background:linear-gradient(135deg,#aad3df 0 45%,#f2efe9 45% 60%,#add19e 60%)}
+#atif{position:absolute;left:0;bottom:calc(100% + 6px);padding:3px 8px;border-radius:4px;background:var(--p);font-size:.8rem;color:var(--y)}
+#atif a{color:inherit}
+.kd{display:block;margin:0 0 4px 26px;color:var(--s)}
+.kd.uyari{color:var(--y);font-weight:600}
 #panel i.kesik{background:repeating-linear-gradient(90deg,var(--r) 0 4px,var(--s) 4px 6px)}
 .ayrac{border-top:1px solid var(--c);margin-top:6px;padding-top:4px}
 .ayrac output{margin-left:auto;font:600 .9rem var(--f-mono)}
@@ -55,6 +60,7 @@ body.tam footer.bot{max-width:1040px;margin:24px auto 0;padding-inline:16px}
 #saat:focus-visible~#nokta{outline:3px solid var(--v);outline-offset:2px}
 .tarihk{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 #tarih{font:600 .95rem var(--f-body);color:var(--y);background:transparent;border:1px solid var(--c);border-radius:6px;padding:0 8px;min-height:36px}
+#tarihAc{display:none}
 #bilgi{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 0 auto}
 #bilgi div{display:flex;gap:6px;align-items:baseline}
 #bilgi dt{color:var(--s);font-size:.85rem}
@@ -99,14 +105,33 @@ body.tam footer.bot{max-width:1040px;margin:24px auto 0;padding-inline:16px}
 #pim{position:absolute;left:-8px;top:-8px;width:16px;height:16px;border-radius:50%;border:3px solid #22333b;background:#ffd23f;pointer-events:none}
 #sahne3d [hidden]{display:none}
 @media (max-width:900px){#bilgi{margin-left:0;width:100%}}
+/* Telefon (dikey ve yatay): zaman paneli tek satır, tarih ve güneş bilgisi istenince açılır */
+@media (max-width:760px),(max-height:520px){
+  body.tam header.top{padding-block:6px;gap:2px 12px}
+  /* altta açıklamanın ucu görünür, sayfanın devamı olduğu anlaşılır */
+  #sahne3d{height:calc(100vh - 150px);height:calc(100svh - var(--ust,110px) - 26px);min-height:250px}
+  #sahne3d h1{left:12px;top:10px;font-size:1.35rem}
+  .levha{font-size:12px;padding:3px 5px 4px}
+  #kart{left:8px;top:8px;width:min(250px,calc(100% - 16px));padding:8px 12px;max-height:calc(100% - 84px);overflow:auto;z-index:2}
+  #panel{z-index:3;right:8px;top:8px;width:auto;max-width:min(272px,calc(100% - 16px));max-height:calc(100% - 84px);overscroll-behavior:contain}
+  #panel[open]{width:272px}
+  #panel summary{padding:10px 12px}
+  #gunes{left:6px;right:6px;bottom:6px;padding:5px 6px;grid-template-columns:auto minmax(0,1fr) auto;gap:0 8px}
+  .saatk{gap:8px}
+  #saatYazi{font-size:1.15rem}
+  .ray{height:44px}
+  #tarihAc{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--c);border-radius:6px;background:none;color:var(--v);cursor:pointer}
+  #tarihAc svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8}
+  #tarihAc[aria-expanded="true"]{background:var(--v);color:var(--vy);border-color:var(--v)}
+  .tarihk{display:none;gap:6px;padding-top:8px}
+  #gunes[data-acik] .tarihk{display:flex}
+  #gunes .dgm,#tarih{min-height:40px;padding:0 9px;font-size:.88rem}
+  #bilgi{margin:0;width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:2px 14px}
+  #atif{font-size:.72rem;padding:2px 6px;bottom:calc(100% + 3px)}
+}
 @media (max-width:760px){
-  #sahne3d{height:calc(100vh - 140px);height:calc(100dvh - 140px);min-height:600px}
-  #sahne3d h1{left:14px;top:14px}
-  #kart{left:8px;top:58px;width:min(250px,calc(100% - 16px));padding:8px 12px}
-  #panel{z-index:2;right:10px;top:10px;width:auto;max-width:min(264px,74vw);max-height:calc(100% - 304px)}
-  #panel[open]{width:264px}
-  #gunes{left:8px;right:8px;bottom:8px;padding:10px;grid-template-columns:minmax(0,1fr);gap:8px}
-  #gunes .dgm{min-height:40px;padding:0 9px}
-  #tarih{min-height:40px}
-  #bilgi{gap:2px 14px}
+  body.tam header.top{position:relative}
+  body.tam nav.main{gap:0 13px}
+  body.tam nav.main a{font-size:.88rem}
+  body.tam .lang{position:absolute;right:16px;top:5px}
 }
