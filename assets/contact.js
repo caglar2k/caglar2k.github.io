@@ -1,7 +1,7 @@
 /* İletişim formu: iletiyi Web3Forms üzerinden e-postaya gönderir.
    ACCESS_KEY tarayıcıda görünür; e-posta adresini içermez, yalnızca form iletmeye yarar. */
 (function(){
-  var ACCESS_KEY="WEB3FORMS_ACCESS_KEY";
+  var ACCESS_KEY="f2762e49-4578-4d9a-8f34-e1ca1f44927d";
   var form=document.getElementById("contact-form"), status=document.getElementById("form-status"), btn=form.querySelector("button[type=submit]");
   function show(state){
     status.setAttribute("data-state",state);
