@@ -2,7 +2,7 @@
 main{padding-block:40px 0}
 .lead{margin:16px 0 28px;max-width:66ch}
 .harita{max-width:1400px;margin:0 auto}
-.harita iframe{display:block;width:100%;height:min(780px,88vh);min-height:600px;border:1px solid var(--line);background:var(--surface)}
+.harita iframe{display:block;width:100%;height:min(860px,92vh);min-height:640px;border:1px solid var(--line);background:var(--surface)}
 .alt{padding-bottom:64px}
 .donem{list-style:none;margin:20px 0 0;padding:0}
 .donem li{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:4px 24px;padding:18px 0;border-top:1px solid var(--line)}
