@@ -1,6 +1,5 @@
 import * as ML from '../kiyi-zaman/maplibre-gl.mjs';
-import * as M3 from './model.js';
-const $=i=>document.getElementById(i),KOK=document.currentScript?.src||import.meta.url,S_=new URL(import.meta.url).search;
+const $=i=>document.getElementById(i),S_=new URL(import.meta.url).search,M3=await import('./model.js'+S_);
 const u_=p=>new URL(p,import.meta.url).href;
 const[VR,UC]=await Promise.all([fetch(u_('../kiyi-zaman/veri.json')+S_),fetch(u_('uc.json')+S_)].map(async r=>(await r).json()));
 /* ---- dil ve zaman (2B haritayla ayni eksen) ---- */
@@ -23,7 +22,7 @@ const Y1=['Segoe UI Semibold','Roboto Medium','Helvetica Neue','Arial'],Y0=['Seg
 const op=o=>['case',['boolean',['feature-state','v'],false],o,0],FK=k=>['==',['get','k'],k],Z=(...a)=>['interpolate',['linear'],['zoom'],...a];
 const yol=(k,r,a)=>({id:'yol-'+k[0],type:'line',source:'osm','source-layer':'streets',filter:['all',['in',['get','kind'],['literal',k]],['!=',['get','rail'],true]],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':r,'line-width':Z(...a)}});
 const dol=(id,k,r,o=1)=>({id,type:'fill',source:'eski',filter:FK(k),paint:{'fill-color':r,'fill-opacity':op(o)}});
-const dem={type:'raster-dem',tiles:[u_('dem/')+'{z}/{x}/{y}.webp'],tileSize:256,encoding:'terrarium',minzoom:8,maxzoom:12,bounds:[26.72,38.22,27.5,38.75],attribution:'Yükseklik: SRTM (NASA)'};
+const dem={type:'raster-dem',tiles:[u_('dem/')+'{z}/{x}/{y}.webp?d=2'],tileSize:256,encoding:'terrarium',minzoom:8,maxzoom:12,bounds:[26.72,38.22,27.5,38.75],attribution:'Yükseklik: SRTM (NASA)'};
 const et={type:'FeatureCollection',features:VR.e.map(e=>({type:'Feature',properties:{...e,c:undefined},geometry:{type:'Point',coordinates:e.c}}))};
 const stil={version:8,projection:{type:'mercator'},light:{anchor:'map',position:[1.3,220,38],color:'#fff6e6',intensity:.42},
  sky:{'sky-color':'#8fc0dc','horizon-color':'#eaf2f1','fog-color':'#dfe9ea','fog-ground-blend':.72,'horizon-fog-blend':.7,'sky-horizon-blend':.8,'atmosphere-blend':0},
