@@ -22,11 +22,16 @@ body.tam{padding:0}body.tam header.top{padding-inline:max(16px,env(safe-area-ins
 #bant,#ol{position:relative;height:24px}#ol{height:22px}
 #sahne #bant button{position:absolute;top:0;height:24px;padding:0;border:0;border-right:1px solid var(--bg);border-radius:0;color:#fff;font-size:13px;overflow:hidden;white-space:nowrap}
 #sahne #ol button{position:absolute;top:0;width:22px;height:22px;margin-left:-11px;padding:0;border:0;background:none}#ol button::after{content:"";position:absolute;left:6px;top:6px;width:9px;height:9px;background:var(--r);transform:rotate(45deg)}#ol button:hover::after{outline:2px solid var(--fg)}
-/* tabela: yukaridan duser, ucu yapiyi gosterir */
-#sahne .tab{cursor:pointer}#sahne .tab button{position:relative;display:block;padding:4px 9px;margin-bottom:var(--d,20px);background:#fffdf6;color:#1d2f38;border:2px solid var(--r);border-radius:4px;font:600 13.5px/1.2 var(--f-body);max-width:190px;width:max-content;text-align:center;animation:dus .62s cubic-bezier(.3,.05,.6,1) backwards}
-.tab button::before{content:"";position:absolute;left:50%;top:100%;width:2px;height:calc(var(--u,16px) - 7px);margin-left:-1px;background:var(--r)}
-.tab i{position:absolute;left:50%;top:calc(100% + var(--u,16px) - 9px);margin-left:-6px;border:6px solid transparent;border-top:10px solid var(--r);border-bottom:0}
-#sahne .tab button:hover,#sahne .tab button:focus-visible{background:var(--r);color:#fff}.tab.git{opacity:0!important;transition:opacity .2s}.uzak .tab{display:none}
+/* tabela: yukaridan duser; ince cizgi, ucunda daire */
+#sahne .tab{cursor:pointer}#sahne .tab button{position:relative;display:block;padding:3px 8px 4px;margin-bottom:var(--d,20px);background:rgba(255,255,255,.72);color:#17262e;border:0;border-bottom:2.5px solid var(--r);border-radius:3px 3px 0 0;font:600 13.5px/1.25 var(--f-body);max-width:190px;width:max-content;text-align:center;animation:dus .62s cubic-bezier(.3,.05,.6,1) backwards}
+.tab i{position:absolute;left:50%;top:calc(100% + 2px);width:1.5px;height:calc(var(--u,16px) - 4px);margin-left:-.75px;background:var(--r)}
+.tab i::after{content:"";position:absolute;left:50%;bottom:-4px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--r)}
+#sahne .tab button:hover,#sahne .tab button:focus-visible{background:#fff}.tab.git{opacity:0!important;transition:opacity .2s}.uzak .tab{display:none}
+/* ayarlar */
+#ayar{position:absolute;right:14px;top:62px;z-index:2;width:262px;max-height:calc(100% - 190px);overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px}
+#ayar summary{cursor:pointer;padding:10px 14px;font:700 1rem var(--f-display)}#ayar .ic{padding:0 14px 14px;display:grid;gap:10px}
+#ayar label{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px}#ayar label.kt{grid-template-columns:auto 1fr;align-items:center}#ayar input[type=range]{grid-column:1/-1;width:100%;margin:2px 0 0;height:22px;accent-color:var(--accent)}#ayar input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--accent)}
+#ayar output{font-variant-numeric:tabular-nums;font-weight:600}#ayar small{color:var(--muted);font-size:13.5px}#ayar .ic>*{min-width:0}#ayar .sat{display:grid;grid-template-columns:1fr 1fr;gap:6px}#ayar input[type=date]{grid-column:1/-1;width:100%;font:15px var(--f-body);color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:7px 8px}#ayar button{padding:8px 10px}
 @keyframes dus{0%{transform:translateY(-340px);opacity:0}18%{opacity:1}62%{transform:none}76%{transform:translateY(-13px)}88%{transform:none}94%{transform:translateY(-4px)}100%{transform:none}}
 @media (prefers-reduced-motion:reduce){#sahne .tab button{animation:none}}
 #sahne .maplibregl-ctrl button{padding:0;border:0;border-radius:0;background-color:#fff;width:36px;height:36px}#sahne .maplibregl-ctrl-attrib-button{width:24px!important;height:24px!important}
@@ -34,6 +39,7 @@ body.tam{padding:0}body.tam header.top{padding-inline:max(16px,env(safe-area-ins
 .aciklama{max-width:1040px;margin:0 auto;padding:40px 16px 8px}.aciklama h2{margin:0 0 10px}.aciklama p{max-width:70ch}.aciklama .kaynak{font-size:.92rem;color:var(--muted)}
 body.tam footer.bot{max-width:1040px;margin:24px auto 0;padding-inline:16px}
 @media (max-width:760px){#bilgi{left:8px;right:8px;top:8px;width:auto;padding:8px 14px}#bilgi h1{font-size:1.45rem}#bilgi[open]{max-height:48%;overflow:auto}
+ #ayar{right:8px;top:62px;width:min(262px,calc(100% - 16px));max-height:calc(100% - 180px)}
  #gor{left:0;right:0;top:auto;bottom:8px;max-width:none;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding:0 8px;scrollbar-width:none}#gor button{flex:none}
  .maplibregl-ctrl-bottom-right,.maplibregl-ctrl-bottom-left{bottom:52px!important}#kart{bottom:62px;max-width:calc(100% - 120px)}#hata{bottom:120px;width:90%}
  #zaman{padding-inline:8px}#ust{gap:6px}#ust button{padding:9px 9px}#ust label{margin-left:0;font-size:14px}}
