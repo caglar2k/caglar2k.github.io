@@ -151,6 +151,7 @@ const abY=()=>$('abY').textContent=(+$('ab').value).toLocaleString(DIL)+'×';$('
 $('saat').oninput=()=>{ayar.saat=+$('saat').value;isik()};$('tarih').onchange=isik;$('golgeler').onchange=e=>{golgeAc=e.target.checked;gd=true;m.triggerRepaint()};
 let go_=0;$('gunO').onclick=()=>{if(go_){cancelAnimationFrame(go_);go_=0;$('gunO').setAttribute('aria-pressed',false);return}$('gunO').setAttribute('aria-pressed',true);let t0=performance.now();const f=t=>{ayar.saat=(ayar.saat+Math.min(100,t-t0)*.045)%1440;t0=t;$('saat').value=ayar.saat;isik();go_=requestAnimationFrame(f)};go_=requestAnimationFrame(f)};
 new ResizeObserver(bant).observe($('bant'));addEventListener('keydown',e=>{if(e.key=='Escape')kart()});
-if(dar()){$('bilgi').open=false}else $('ayar').open=true;
+if(dar())$('bilgi').open=false;else $('ayar').open=innerWidth>=1200;
+const ayY=()=>$('ayar').style.top=dar()?'':$('gor').offsetTop+$('gor').offsetHeight+10+'px';new ResizeObserver(ayY).observe($('gor'));
 m.once('style.load',()=>{hazir=true;m.addLayer(uc,'yer');osmAyar();git('kule',0);dilKur()});
 window.__uc={m,git:(y,g)=>{dur();P=Math.min(1000,poz(y)+.05);if(g)git(g,0);ciz()},N3,sec,saat:(k,t)=>{if(t)$('tarih').value=t;ayar.saat=k;$('saat').value=k;isik()}};

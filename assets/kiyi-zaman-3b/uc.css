@@ -39,7 +39,7 @@ body.tam{padding:0}body.tam header.top{padding-inline:max(16px,env(safe-area-ins
 .aciklama{max-width:1040px;margin:0 auto;padding:40px 16px 8px}.aciklama h2{margin:0 0 10px}.aciklama p{max-width:70ch}.aciklama .kaynak{font-size:.92rem;color:var(--muted)}
 body.tam footer.bot{max-width:1040px;margin:24px auto 0;padding-inline:16px}
 @media (max-width:760px){#bilgi{left:8px;right:8px;top:8px;width:auto;padding:8px 14px}#bilgi h1{font-size:1.45rem}#bilgi[open]{max-height:48%;overflow:auto}
- #ayar{right:8px;top:62px;width:min(262px,calc(100% - 16px));max-height:calc(100% - 180px)}
+ #bilgi[open]~#ayar{display:none}#ayar{right:8px;top:62px;width:min(262px,calc(100% - 16px));max-height:calc(100% - 180px)}
  #gor{left:0;right:0;top:auto;bottom:8px;max-width:none;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding:0 8px;scrollbar-width:none}#gor button{flex:none}
  .maplibregl-ctrl-bottom-right,.maplibregl-ctrl-bottom-left{bottom:52px!important}#kart{bottom:62px;max-width:calc(100% - 120px)}#hata{bottom:120px;width:90%}
  #zaman{padding-inline:8px}#ust{gap:6px}#ust button{padding:9px 9px}#ust label{margin-left:0;font-size:14px}}
