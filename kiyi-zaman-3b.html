@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="tr" data-lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>İzmir Zaman Haritası 3B | Çağlar Tükel</title>
+<meta name="description" content="İzmir'in tarihi yapıları ve değişen kıyısı üç boyutlu: zaman çubuğunu kaydırın, Saat Kulesi 1901'de yükselsin.">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@500;600&family=Source+Sans+3:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="assets/style.css?v=202612231700">
+<link rel="stylesheet" href="assets/kiyi-zaman/maplibre-gl.css"><link rel="stylesheet" href="assets/kiyi-zaman-3b/uc.css?v=202612241610">
+</head>
+<body class="tam">
+<header class="top"><a class="brand" href="index.html">Çağlar Tükel</a>
+<nav class="main" id="menu" aria-label="Menu">
+<a href="index.html"><span lang="tr">Ana sayfa</span><span lang="en">Home</span></a>
+<a href="about.html"><span lang="tr">Özgeçmiş</span><span lang="en">About</span></a>
+<div class="grp"><button type="button" aria-expanded="false" aria-controls="m-iklim"><span lang="tr">İklim Çalışmaları</span><span lang="en">Climate Work</span></button><div class="sub" id="m-iklim"><a href="baraj.html"><span lang="tr">Baraj Verisi</span><span lang="en">Dam data</span></a></div></div>
+<div class="grp" data-current><button type="button" aria-expanded="false" aria-controls="m-harita"><span lang="tr">Haritalar</span><span lang="en">Maps</span></button><div class="sub" id="m-harita"><a href="izmir-3d.html"><span lang="tr">İzmir 3D</span><span lang="en">İzmir 3D</span></a><a href="kiyi-zaman.html"><span lang="tr">İzmir Zaman Haritası</span><span lang="en">İzmir Time Map</span></a><a href="kiyi-zaman-3b.html" aria-current="page"><span lang="tr">Zaman Haritası 3B</span><span lang="en">Time Map 3D</span></a></div></div>
+<a href="ugraslar.html"><span lang="tr">Uğraşlar</span><span lang="en">Interests</span></a>
+<a href="contact.html"><span lang="tr">İletişim</span><span lang="en">Contact</span></a>
+</nav>
+<span class="lang" role="group" aria-label="Language / Dil"><button type="button" data-set="tr" aria-pressed="true">TR</button><button type="button" data-set="en" aria-pressed="false">EN</button></span>
+<button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu"><span lang="tr">Menü</span><span lang="en">Menu</span></button></header>
+<main style="padding:0">
+<section id="sahne" aria-label="İzmir Zaman Haritası 3B / İzmir Time Map 3D">
+<div id="har"><div id="m" role="region" aria-label="3B harita / 3D map"></div>
+<details id="bilgi" open><summary><h1 id="yy"></h1><span id="yd"></span></summary><h2 id="yb"></h2><p id="ym"></p><p id="olay" role="status" hidden><b><i id="olayA" style="font-style:normal"></i> <span id="olayY"></span></b><span id="olayM"></span><button type="button" class="x" id="olayK" aria-label="Kapat / Close">×</button></p></details>
+<div id="gor" role="group" aria-label="Görünüm / View"><button type="button" data-g="kule" aria-pressed="false"><span lang="tr">Saat Kulesi</span><span lang="en">Clock Tower</span></button><button type="button" data-g="konak" aria-pressed="false"><span lang="tr">Konak ve Kemeraltı</span><span lang="en">Konak and Kemeraltı</span></button><button type="button" data-g="agora" aria-pressed="false"><span lang="tr">Agora</span><span lang="en">Agora</span></button><button type="button" data-g="kadifekale" aria-pressed="false"><span lang="tr">Kadifekale</span><span lang="en">Kadifekale</span></button><button type="button" data-g="smyrna" aria-pressed="false"><span lang="tr">Smyrna</span><span lang="en">Smyrna</span></button><button type="button" data-g="bayrakli" aria-pressed="false"><span lang="tr">Bayraklı</span><span lang="en">Bayraklı</span></button><button type="button" data-g="korfez" aria-pressed="false"><span lang="tr">İç körfez</span><span lang="en">Inner gulf</span></button></div>
+<div id="kart" role="status" hidden><b id="kartA"></b><span id="kartB"></span><button type="button" class="x" id="kartK" aria-label="Kapat / Close">×</button></div>
+<p id="hata" role="alert" hidden></p></div>
+<div id="zaman"><div id="ust"><button type="button" id="oyna">Oynat</button><button type="button" id="ger"><span lang="tr">Önceki dönem</span><span lang="en">Previous period</span></button><button type="button" id="ile"><span lang="tr">Sonraki dönem</span><span lang="en">Next period</span></button><button type="button" id="don" aria-pressed="false">Döndür</button><label><input type="checkbox" id="kent" checked> <span lang="tr">Bugünkü kent</span><span lang="en">Today’s city</span></label></div>
+<div id="cub"><input id="z" type="range" min="0" max="1000" step="0.05" value="0" aria-label="Zaman / Time"><div id="bant" role="group" aria-label="Dönemler / Periods"></div><div id="ol" role="group" aria-label="Olaylar / Events"></div></div></div>
+</section>
+<div class="aciklama"><h2><span lang="tr">Ne gerçek, ne temsili?</span><span lang="en">What is real, what is illustrative?</span></h2>
+<p><span lang="tr">Sol düğmeyle sürükleyince harita kayar, sağ düğmeyle sürükleyince döner ve eğilir. Telefonda iki parmak kullanın. Bir yapıya basınca adı ve tarihi çıkar.</span><span lang="en">Drag with the left button to move and with the right button to rotate and tilt. On a phone use two fingers. Press a building to see its name and date.</span></p>
+<p><span lang="tr">Saat Kulesi 1901’de yapıldı; çubuğu o yıla getirince haritada yükselir. Kuleyi fotoğraflarına ve 25 metrelik yüksekliğine bakarak kendim modelledim. Basamaklar, dört çeşme, sütunlu kat, işlemeli gövde ve saat katı ayrı ayrı görünür; bezemeler sadeleştirildi. Uzaktan bakınca seçilebilsin diye kule olduğundan büyük çizilir, yaklaşınca gerçek boyutuna iner.</span><span lang="en">The Clock Tower was built in 1901; move the bar to that year and it rises on the map. I modelled it from photographs and its height of 25 metres. The steps, four fountains, colonnaded storey, carved shaft and clock storey are all there; the ornament is simplified. From far away the tower is drawn larger than life so that you can find it. It returns to its true size as you approach.</span></p>
+<p><span lang="tr">Öteki yapılar şemadır. Tabanları OpenStreetMap’teki bina sınırıdır; yükseklikleri ölçülmedi, yapı türüne göre verildi. Kubbe camiyi ve hamamı, minare camiyi, çan kulesi kiliseyi anlatır; o yapının gerçek kubbe ve minare sayısını göstermez. Surların, Agora’nın, tapınağın ve kalelerin yüksekliği de temsilidir. Soluk ve aralıklı surların yeri tahminidir.</span><span lang="en">The other buildings are schematic. Their footprints are the building outlines in OpenStreetMap; heights were not measured but set by building type. A dome stands for a mosque or bathhouse, a minaret for a mosque and a bell tower for a church; they do not show how many the real building has. The heights of the walls, Agora, temple and castles are also illustrative. Pale, broken walls are in estimated positions.</span></p>
+<p><span lang="tr">Arazi bugünkü yükseltidir. Eski deniz bu yüzeyin üstüne serildi, bu yüzden dolan yerlerde su hafifçe eğimli görünebilir. 1950’den sonra görünen bugünkü kentin yapıları da aynı yükseklikte çizildi. Tarihler, kıyılar ve kaynaklar <a href="kiyi-zaman.html">İzmir Zaman Haritası</a> ile aynıdır.</span><span lang="en">The terrain is today’s. The former sea is draped over it, so the water can look slightly sloped where land has since filled in. The buildings of today’s city, shown from 1950 on, are all drawn at one height. Dates, coasts and sources are the same as in the <a href="kiyi-zaman.html">İzmir Time Map</a>.</span></p>
+<p class="kaynak"><span lang="tr">Yükseklik: NASA SRTM; karolar Mapzen/AWS Terrain Tiles’tan alındı ve kent içinde çatı yüksekliğinden arındırılmaya çalışıldı. Zemin ve bina sınırları: © OpenStreetMap katkıcıları. Çizim: MapLibre GL JS, three.js.</span><span lang="en">Elevation: NASA SRTM, from Mapzen/AWS Terrain Tiles, adjusted within the city to reduce the effect of roof heights. Base map and building outlines: © OpenStreetMap contributors. Rendering: MapLibre GL JS, three.js.</span></p></div>
+</main>
+<footer class="bot"><p><span lang="tr">Bu kişisel bir web sitesidir ve İzmir Büyükşehir Belediyesi'nin resmî görüşlerini yansıtmaz.</span><span lang="en">This is a personal website and does not reflect the official views of İzmir Metropolitan Municipality.</span></p><p><span lang="tr">3B sürüm</span><span lang="en">3D version</span> 0.1</p><p>© 2026 Çağlar Tükel</p></footer>
+<script src="assets/site.js?v=202612231700"></script>
+<script type="module" src="assets/kiyi-zaman-3b/uc.js?v=202612241610"></script>
+</body>
+</html>
