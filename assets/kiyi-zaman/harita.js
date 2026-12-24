@@ -178,6 +178,8 @@ function bantlar(){const W=$('bant').clientWidth;if(!W)return;const u=win[1]-win
  const o=$('kayt');o.style.left=win[0]/10+'%';o.style.width=u/10+'%';$('kay').classList.toggle('tam',u>=999);$('kay').setAttribute('aria-valuenow',Math.round(win[0]+u/2))}
 const kaydir=d=>{const u=win[1]-win[0],a=Math.max(0,Math.min(1000-u,win[0]+d));if(Math.abs(a-win[0])<1e-6)return false;pencere(a,a+u);return true};
 $('olay').addEventListener('click',e=>{const b=e.target.closest('.kpt');if(b){kapali.add(b.dataset.o);ciz()}});
+function olYer(){$('olay').style.top=innerWidth<=760?'':$('gor').offsetTop+$('gor').offsetHeight+10+'px'}
+olYer();addEventListener('resize',olYer);document.fonts&&document.fonts.ready.then(olYer);
 $('kisd').onclick=()=>{$('kisd').setAttribute('aria-pressed',$('kisd').getAttribute('aria-pressed')!='true');bantlar();karot()};
 const bbil=(t,x)=>{const b=$('bbil');b.hidden=!t;if(t){b.innerHTML=t+'<button class="kpt" aria-label="'+(DIL=='en'?'Close':'Kapat')+'">×</button>';b.querySelector('.kpt').onclick=e=>{e.stopPropagation();bbil()};const W=$('bant').clientWidth,g=Math.min(330,W);b.style.width=g+'px';b.style.left=Math.max(0,Math.min(W-g,x-g/2))+'px'}};
 {let s=null,hr=0;const B=$('bant');
