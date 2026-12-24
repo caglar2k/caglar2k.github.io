@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex"><meta name="color-scheme" content="light dark"><meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Ege ve İzmir kıyıları: zaman haritası</title>
-<link rel="stylesheet" href="maplibre-gl.css"><link rel="stylesheet" href="harita.css?v=202612232130"><link rel="preload" href="veri.json?v=202612232130" as="fetch" crossorigin></head>
+<title>İzmir Zaman Haritası 1.2</title>
+<link rel="stylesheet" href="maplibre-gl.css"><link rel="stylesheet" href="harita.css?v=202612241600"><link rel="preload" href="veri.json?v=202612241600" as="fetch" crossorigin></head>
 <body>
 <div id="harita"><div id="m" role="region" aria-label="Harita / Map"></div>
 <div id="gor" role="group" aria-label="Görünüm / View"><button data-g="ege">Ege kıyıları</button><button data-g="bakircay">Bakırçay</button><button data-g="menderes">Efes ve Milet</button><button data-g="izmir">İzmir Körfezi</button><button data-g="korfez">İç körfez</button><button data-g="bayrakli">Bayraklı</button><button data-g="smyrna">Smyrna ve Konak</button></div>
@@ -12,8 +12,10 @@
 <aside id="yan"><button id="ac" aria-expanded="false" aria-controls="ic"><span class="yr" id="y1"></span><small id="y2"></small><span id="bas2"></span><i id="sm"></i></button>
 <div id="ic"><h2 id="bas"></h2><p id="met"></p><p class="uyari" id="uy"></p><ul id="ky"></ul><div id="yeni"></div>
 <label class="sec"><input type="checkbox" id="osm" checked> <span data-t>Bugünkü yollar ve yapılar</span></label>
+<label class="sec"><input type="checkbox" id="simdi" checked> <span data-t>Bugünkü kıyı</span></label>
+<label class="sec"><input type="checkbox" id="hepsi"> <span data-t>Kentin bütün eski kıyıları</span></label>
 <details><summary data-t>Renkler</summary><div class="lej" id="lej"></div><p data-t>Zemin canlıdır: yollar, yapılar ve bugünkü yer adları OpenStreetMap’ten vektör olarak iner. Eski dönemlerde yer bulmayı kolaylaştırmak için soluk gösterilir.</p></details></div></aside>
 <footer><div id="ust"><button id="oyna">Oynat</button><button id="ger" data-t>Önceki dönem</button><button id="ile" data-t>Sonraki dönem</button><label><input type="checkbox" id="izle" checked> <span data-t>Harita döneme göre yakınlaşsın</span></label>
 <div id="yak" role="group" aria-label="Zaman çubuğu / Time bar"><button data-w="0,1000">20.000 yıl</button><button data-w="antik" data-t>Antik Çağ</button><button data-w="kent" data-t>1600–bugün</button><button id="yb" aria-label="Zaman çubuğunu yakınlaştır / Zoom in time">+</button><button id="yk" aria-label="Zaman çubuğunu uzaklaştır / Zoom out time">−</button></div></div>
 <div id="karot"><canvas id="kc"></canvas><input id="z" type="range" min="0" max="1000" step="0.05" value="0" aria-label="Zaman / Time"><div id="ib"></div></div><div id="olcek" aria-hidden="true"></div></footer>
-<script type="module" src="harita.js?v=202612232130"></script></body></html>
+<script type="module" src="harita.js?v=202612241600"></script></body></html>

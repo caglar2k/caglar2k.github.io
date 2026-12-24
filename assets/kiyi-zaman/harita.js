@@ -42,6 +42,7 @@ layers:[{id:'zemin',type:'background',paint:{'background-color':KARA}},
  {id:'olasi',type:'fill',source:'eski',filter:FK('olasi'),paint:{'fill-color':DENIZ,'fill-opacity':op(.4)}},
  {id:'p9',type:'fill',source:'eski',filter:FK('p9'),paint:{'fill-color':['match',['get','ad'],'Kumsal ve kıyı oku','#e8d083','Kıyı bataklığı ve kumsal','#8fa965','Kıyı gölü','#1f4a63',DENIZ],'fill-opacity':op(1)}},
  {id:'liman',type:'fill',source:'eski',filter:FK('liman'),paint:{'fill-color':DENIZ,'fill-opacity':op(1),'fill-outline-color':KOYU}},
+ {id:'bk',type:'line',source:'eski',filter:FK('bk'),layout:{'line-join':'round'},paint:{'line-color':'#c1121f','line-width':Z(8,.8,13,1.6,16,2.4),'line-opacity':0}},
  yolK(['residential','unclassified','living_street','pedestrian','road'],'#fff',[12,.6,14,1.6,17,9]),yolK(['service','track','footway','steps','path'],'#f6f2e8',[14,.5,17,3]),
  yolK(['tertiary','secondary'],'#fdf6e0',[9,.6,13,2.2,17,13]),yolK(['primary','trunk','motorway'],'#f3cf8c',[6,.7,11,2,14,4,17,17]),
  {id:'ray',type:'line',source:'osm','source-layer':'streets',filter:['==',['get','rail'],true],minzoom:9,paint:{'line-color':'#8b8b8b','line-width':Z(9,.6,15,1.8),'line-dasharray':[4,2]}},
@@ -51,6 +52,9 @@ layers:[{id:'zemin',type:'background',paint:{'background-color':KARA}},
  cizgi('irmak','irmak',2.2,0,'#2f7391'),cizgi('c-eski','cizgi_e',1.4,[4,3]),cizgi('c-olasi','cizgi_o',1.5,[1,2.2]),cizgi('c-tahmin','cizgi_t',2.4,[3.2,2]),cizgi('c-kesin','cizgi_k',3),
  {id:'hat1',type:'line',source:'eski',filter:['all',FK('hat'),['==',['get','kesin'],1]],layout:{'line-join':'round'},paint:{'line-color':['match',['get','tur'],'Sur','#5b2c16','Antik yol','#8a5a2b','Su kemeri','#1f6f8b','Kıyı çizgisi',KOYU,'#222'],'line-width':['match',['get','tur'],'Sur',3.4,2.2],'line-opacity':op(1)}},
  {id:'hat0',type:'line',source:'eski',filter:['all',FK('hat'),['==',['get','kesin'],0]],layout:{'line-join':'round'},paint:{'line-color':['match',['get','tur'],'Sur','#5b2c16','Antik yol','#8a5a2b','Su kemeri','#1f6f8b','Kıyı çizgisi',KOYU,'#222'],'line-width':['match',['get','tur'],'Sur',3.4,2.2],'line-dasharray':[2.4,1.6],'line-opacity':op(1)}},
+ {id:'kk-h',type:'line',source:'eski',filter:FK('kk'),layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':'#fffdf6','line-width':Z(10,2.4,14,6),'line-opacity':op(.8)}},
+ {id:'kk1',type:'line',source:'eski',filter:['all',FK('kk'),['!=',['get','guven'],'düşük']],layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':['get','renk'],'line-width':Z(10,1.4,14,3.4),'line-opacity':op(1)}},
+ {id:'kk0',type:'line',source:'eski',filter:['all',FK('kk'),['==',['get','guven'],'düşük']],layout:{'line-join':'round'},paint:{'line-color':['get','renk'],'line-width':Z(10,1.4,14,3.4),'line-dasharray':[2,1.4],'line-opacity':op(1)}},
  {id:'halka',type:'circle',source:'nokta',filter:['==',['get','ad'],'~'],paint:{'circle-radius':Z(10,8,16,15),'circle-color':'#e0a100','circle-opacity':.35,'circle-stroke-color':'#e0a100','circle-stroke-width':2}},
  {id:'sondaj',type:'circle',source:'nokta',filter:['==',['get','t'],'sondaj'],minzoom:13.6,paint:{'circle-radius':4.5,'circle-color':['match',['get','tur'],'kul','#6a3f8f','#fff'],'circle-stroke-color':'#1d2f38','circle-stroke-width':1.4}},
  {id:'yapi',type:'circle',source:'nokta',filter:['==',['get','ad'],'~'],minzoom:10.5,paint:{'circle-radius':['interpolate',['linear'],['zoom'],10.5,['match',['get','t'],'hoyuk',6,1.6],14,['match',['get','t'],'hoyuk',8,4],17,7],'circle-color':['match',['get','t'],'hoyuk','#7c5a3c',TUG],'circle-stroke-color':'#fff','circle-stroke-width':Z(11,.5,14,1.3)}},
@@ -80,7 +84,7 @@ function git(g,hiz){hedef=g;document.querySelectorAll('#gor button').forEach(b=>
  const k=innerWidth<=760;m.fitBounds(VR.g[g],{padding:k?{top:50,bottom:10,left:4,right:4}:{top:46,bottom:14,left:20,right:20},duration:az||hiz===0?0:1100})}
 const KG={menderes:/Menderes|Davutlar/,bakircay:/Bakırçay|Güzelhisar|Altınova/};
 /* ---- cizim ---- */
-let hazir=false,imza='',onc=new Map(),yakin=0;
+let kiyiD='',hazir=false,imza='',onc=new Map(),yakin=0;
 const gorunur=(x,y)=>y>=x.a&&y<=x.b+.99;
 function ciz(){const y=yil(P),d=VR.d.reduce((a,b,i)=>y>=b.y-.5?i:a,0),q=VR.d[d];
  $('y1').textContent=ad(yuv(y));const go=2026-y,gs=(go>3000?Math.round(go/100)*100:go>200?Math.round(go/10)*10:Math.round(go)).toLocaleString(DIL);$('y2').textContent=go<1?T('bugün'):DIL=='en'?gs+' years ago':'günümüzden '+gs+' yıl önce';
@@ -103,10 +107,11 @@ function ciz(){const y=yil(P),d=VR.d.reduce((a,b,i)=>y>=b.y-.5?i:a,0),q=VR.d[d];
  if(im!=imza){imza=im;const li=a=>['in',['get','i'],['literal',a]],AY=VR.n.length;
   m.setFilter('halka',li(ys));m.setFilter('yapi',['all',li(gs2),['!=',['get','t'],'alan']]);m.setFilter('yapi-ad',li(gs2.filter(i=>!ys.includes(i))));m.setFilter('yeni-ad',li(ys));
   const z=['all',['>=',['zoom'],['get','z0']],['<',['zoom'],['get','z1']],['<=',['get','a'],y],['>=',['+',['get','b'],.99],y]];m.setFilter('yer',z);m.setFilter('yer-nk',['all',z,['==',['get','n'],1]])}
+ const bg=($('simdi').checked&&y<1997?.95:0)+'|'+$('hepsi').checked;if(bg!=kiyiD){kiyiD=bg;m.setPaintProperty('bk','line-opacity',parseFloat(bg));const h=$('hepsi').checked;for(const[l,o]of[['kk-h',.8],['kk1',1],['kk0',1]])m.setPaintProperty(l,'line-opacity',h?o:op(o))}
  const e=$('osm').checked?(y>=1923?3:y>=1850?2:1):0;if(e!=yakin){yakin=e;const o=[0,.32,.6,1][e];
   m.getStyle().layers.forEach(l=>{if(/^yol-(?!ad)|^ray$/.test(l.id))m.setPaintProperty(l.id,'line-opacity',o)});m.setPaintProperty('bina','fill-opacity',[0,.22,.45,.9][e]);m.setPaintProperty('kent','fill-opacity',[0,.12,.35,.8][e]);m.setPaintProperty('yol-ad','text-opacity',[0,.45,.7,1][e]);for(const l of['semt','sehir'])m.setPaintProperty(l,'text-opacity',[0,.6,.8,1][e])}}
 function dilKur(){document.documentElement.lang=DIL;document.querySelectorAll('[data-t],#gor button,#yak button[data-w]').forEach(e=>{e.t0=e.t0||e.textContent;e.textContent=T(e.t0)});$('oyna').textContent=T(oy?'Durdur':'Oynat');$('tam').textContent=T(gomulu?'Tam ekran':'Sayfaya dön');if($('hata').dataset.s)hata($('hata').dataset.s);
- $('lej').innerHTML=[[DENIZ,'Deniz'],['#d9d2ae','Körfezin yeri: kara düzlüğü'],['#9fc487','Alüvyal ova (Ege görünümü)'],['#a9c9cd','Olası, kanıtlanmamış koy'],['repeating-linear-gradient(135deg,#7fb0c0 0 4px,#d9d2ae 4px 9px)','Orta Holosen denizinden bugüne dolan kuşak'],['#e8d083','Kumsal ve kıyı oku'],['#8fa965','Kıyı bataklığı'],['#1f4a63','Kıyı gölü'],[TUG,'Tarihi yapı ve alan'],['#6a3f8f','Volkanik kül bulunan sondaj'],['#d2461e','1922 yangın alanı'],['#b9aa99','Bugünkü yol ve yapı (OpenStreetMap)']].map(l=>`<i style="background:${l[0]}"></i><span>${T(l[1])}</span>`).join('');
+ $('lej').innerHTML=[[DENIZ,'Deniz'],['#d9d2ae','Körfezin yeri: kara düzlüğü'],['#9fc487','Alüvyal ova (Ege görünümü)'],['#a9c9cd','Olası, kanıtlanmamış koy'],['repeating-linear-gradient(135deg,#7fb0c0 0 4px,#d9d2ae 4px 9px)','Orta Holosen denizinden bugüne dolan kuşak'],['#e8d083','Kumsal ve kıyı oku'],['#8fa965','Kıyı bataklığı'],['#1f4a63','Kıyı gölü'],[TUG,'Tarihi yapı ve alan'],['#6a3f8f','Volkanik kül bulunan sondaj'],['#d2461e','1922 yangın alanı'],['#b9aa99','Bugünkü yol ve yapı (OpenStreetMap)'],['#c1121f','Bugünkü kıyı (iç körfez)'],...VR.f.features.filter(f=>f.properties.k=='kk').map(f=>[f.properties.renk,f.properties.ad]).filter((a,i,q)=>q.findIndex(b=>b[1]==a[1])==i)].map(l=>`<i style="background:${l[0]}"></i><span>${T(l[1])}</span>`).join('');
  if(hazir){const ce=(a,k)=>['match',['get',k],...a.flatMap(s=>[s,T(s)]),['get',k]];const uq=[...new Set(VR.e.map(e=>e.ad))],un=[...new Set(VR.n.filter(n=>n.t!='yapi').map(n=>n.ad))];m.setLayoutProperty('yer','text-field',ce(uq,'ad'));for(const l of['yapi-ad','yeni-ad'])m.setLayoutProperty(l,'text-field',ce(un,'ad'))}
  karot();ciz()}
 /* ---- zaman cubugu ---- */
@@ -130,14 +135,14 @@ $('karot').addEventListener('wheel',e=>{e.preventDefault();const r=$('karot').ge
 document.querySelectorAll('#yak [data-w]').forEach(b=>b.onclick=()=>{dur();const w=WN(b.dataset.w);if(P<w[0]||P>w[1])P=w[0]+.02;pencere(...w);if(b.dataset.w=='kent'&&hedef!='smyrna'){$('izle').checked=false;git('smyrna')}});
 $('oyna').onclick=()=>{if(oy)return dur();const u=win[1]-win[0];if(P>=win[1]-.1)P=win[0];$('oyna').textContent=T('Durdur');let t0=performance.now();const f=t=>{P=Math.min(win[1],P+Math.min(100,t-t0)*u*1.6e-5);t0=t;ciz();if(P<win[1])oy=requestAnimationFrame(f);else dur()};oy=requestAnimationFrame(f)};
 document.querySelectorAll('#gor button').forEach(b=>b.onclick=()=>{$('izle').checked=false;git(b.dataset.g);ciz()});
-$('izle').onchange=e=>{if(e.target.checked)git(VR.d[son].g)};$('osm').onchange=()=>{yakin=-1;ciz()};
+$('izle').onchange=e=>{if(e.target.checked)git(VR.d[son].g)};$('osm').onchange=()=>{yakin=-1;ciz()};$('simdi').onchange=ciz;$('hepsi').onchange=e=>{ciz();if(e.target.checked&&hedef!='smyrna'){$('izle').checked=false;git('smyrna')}};
 $('ac').onclick=()=>{if(innerWidth<=760)$('ac').setAttribute('aria-expanded',$('ac').getAttribute('aria-expanded')!='true')};
 const tam=$('tam');tam.href=gomulu?'harita.html':'../../kiyi-zaman.html';if(gomulu)tam.target='_top';
 /* ---- bilgi ---- */
 const pop=new ML.Popup({maxWidth:'260px',closeButton:true});
 const goster=(c,b,s)=>{const d=document.createElement('div');[['b',b],...s.filter(Boolean).map(v=>['span',v])].forEach(([t,v],i)=>{const e=document.createElement(t);e.textContent=v;d.append(e);if(i)d.append(document.createElement('br'))});pop.setLngLat(c).setDOMContent(d).addTo(m)};
-const LY=['yeni-ad','yapi-ad','halka','yapi','sondaj','hat1','hat0','alan','liman','yangin','olasi','deniz'];
-function bul(pt,r){const f=m.queryRenderedFeatures([[pt.x-r,pt.y-r],[pt.x+r,pt.y+r]],{layers:LY}).filter(f=>f.source!='eski'||(onc.get(f.id)&&(f.properties.ad)));return f.sort((a,b)=>LY.indexOf(a.layer.id)-LY.indexOf(b.layer.id))[0]}
+const LY=['yeni-ad','yapi-ad','halka','yapi','sondaj','kk1','kk0','hat1','hat0','alan','liman','yangin','olasi','deniz'];
+function bul(pt,r){const f=m.queryRenderedFeatures([[pt.x-r,pt.y-r],[pt.x+r,pt.y+r]],{layers:LY}).filter(f=>f.source!='eski'||((onc.get(f.id)||(f.properties.k=='kk'&&$('hepsi').checked))&&f.properties.ad));return f.sort((a,b)=>LY.indexOf(a.layer.id)-LY.indexOf(b.layer.id))[0]}
 function bilgi(f,ll){const p=f.properties;if(p.t=='sondaj')return goster(f.geometry.coordinates,T('Sondaj')+' '+p.ad,[p.tur=='kul'?T('Volkanik kül bulundu'):'']);
  if(p.t)return goster(f.geometry.coordinates,T(p.ad),[T(p.yil),p.g=='düşük'?T('(tarih güveni düşük)'):'']);
  if(p.koy)return goster(ll,T(p.koy),[T(p.ad),T('Güven')+': '+T(p.guven),T(p.kaynak)]);
@@ -152,6 +157,6 @@ const yer=()=>{const b=m.getBounds(),x=KX(b.getWest()),w=KX(b.getEast())-x,y=KY(
 /* ---- baslat ---- */
 new ResizeObserver(karot).observe($('karot'));matchMedia('(prefers-color-scheme:dark)').addEventListener('change',karot);
 addEventListener('storage',e=>{if(e.key=='site-lang'){DIL=e.newValue=='en'?'en':'tr';dilKur()}});
-m.once('style.load',()=>{tara();hazir=true;onc.clear();yakin=-1;imza='';dilKur()});
+m.once('style.load',()=>{tara();hazir=true;onc.clear();yakin=-1;kiyiD='';imza='';dilKur()});
 window.__donem=y=>{dur();$('izle').checked=true;son=-1;koy(poz(y)+.02)};window.__m=m;window.__git=(y,g)=>{dur();$('izle').checked=false;if(g)git(g,0);koy(poz(y)+.02)};window.__pencere=pencere;
 git('izmir',0);pencere(0,1000);dilKur();yer();
