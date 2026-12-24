@@ -49,10 +49,10 @@ const stil={version:8,projection:{type:'mercator'},light:{anchor:'map',position:
  {id:'kk-ad',type:'symbol',source:'eski',filter:FK('~'),minzoom:12,layout:{'symbol-placement':'line','symbol-spacing':260,'text-field':['get','kis'],'text-font':Y1,'text-size':13,'text-offset':[0,-.95]},paint:{'text-color':['get','renk'],'text-halo-color':'#fffdf6','text-halo-width':2}}]};
 stil.layers=stil.layers.filter(l=>l.id!='model');
 const SK=UC.kule,G={
- kule:{center:[SK[0],SK[1]],zoom:19.05,pitch:74,bearing:-38,dy:.33},konak:{center:[27.1325,38.4186],zoom:16.1,pitch:62,bearing:62},agora:{center:[27.1388,38.4181],zoom:16.7,pitch:62,bearing:150},kadifekale:{center:[27.1462,38.4150],zoom:15.9,pitch:66,bearing:-62},smyrna:{center:[27.1385,38.4180],zoom:14.45,pitch:58,bearing:118,dy:.05},bayrakli:{center:[27.172,38.4615],zoom:14.6,pitch:62,bearing:18},korfez:{center:[27.150,38.434],zoom:12.7,pitch:58,bearing:62}};
+ kule:{center:[SK[0],SK[1]],zoom:19.05,pitch:74,bearing:-38,dy:.33},konak:{center:[27.1312,38.4188],zoom:15.95,pitch:63,bearing:62},agora:{center:[27.1388,38.4181],zoom:16.7,pitch:62,bearing:150},kadifekale:{center:[27.1462,38.4150],zoom:15.9,pitch:66,bearing:-62},smyrna:{center:[27.1385,38.4180],zoom:14.45,pitch:58,bearing:118,dy:.05},bayrakli:{center:[27.172,38.4615],zoom:14.6,pitch:62,bearing:18},korfez:{center:[27.150,38.434],zoom:12.7,pitch:58,bearing:62}};
 let m;const hata=s=>{$('hata').hidden=!s;$('hata').textContent=s||''};
 const kam=(g)=>({center:g.center,zoom:g.zoom-(dar()?.75:0),pitch:g.pitch,bearing:g.bearing,offset:[0,(g.dy||.06)*$('m').clientHeight*(dar()?.7:1)]});
-try{const g=G.smyrna;m=new ML.Map({container:'m',style:stil,center:g.center,zoom:g.zoom,pitch:g.pitch,bearing:g.bearing,minZoom:11,maxZoom:20.5,maxPitch:80,maxBounds:[[26.88,38.28],[27.42,38.58]],attributionControl:false,canvasContextAttributes:{antialias:true}})}
+try{const g=G.kule;m=new ML.Map({container:'m',style:stil,center:g.center,zoom:g.zoom,pitch:g.pitch,bearing:g.bearing,minZoom:11,maxZoom:20.5,maxPitch:80,maxBounds:[[26.88,38.28],[27.42,38.58]],attributionControl:false,canvasContextAttributes:{antialias:true}})}
 catch(e){hata(DIL=='en'?'This browser cannot show the 3D map (WebGL2 is needed).':'Bu tarayıcı 3B haritayı gösteremiyor (WebGL2 gerekli).');throw e}
 m.addControl(new ML.NavigationControl({visualizePitch:true}),'bottom-right');m.addControl(new ML.AttributionControl({compact:true}),'bottom-left');
 let osmN=0,osmH=0,osmK=0;m.on('data',e=>{if(e.sourceId=='osm'&&e.tile&&e.tile.state=='loaded')osmN++});
@@ -96,7 +96,7 @@ const sec=e=>{const r=$('m').getBoundingClientRect(),x=e.point.x/r.width*2-1,y=1
 m.on('click',e=>{const n=sec(e);if(!n)return kart();const v=VR.n[n.i];if(v)kart(v.ad,[T(v.yil),v.tp?TIP[v.tp][DIL=='en'?1:0]:'',v.g=='düşük'?T('(tarih güveni düşük)'):'']);else kart(n.ad,[DIL=='en'&&n.yil=='(yeri tahmini)'?'(position estimated)':T(n.yil)])});
 let fi=0;if(!matchMedia('(pointer:coarse)').matches)m.on('mousemove',e=>{if(fi||m.isMoving())return;fi=1;setTimeout(()=>{fi=0;m.getCanvas().style.cursor=sec(e)?'pointer':''},60)});
 /* ---- cizim ---- */
-let P=poz(1901)+.6,hazir=false,onc=new Map(),im='',don=0,oy=0,hedef='smyrna';const kapali=new Set();
+let P=poz(1901)+.6,hazir=false,onc=new Map(),im='',don=0,oy=0,hedef='kule';const kapali=new Set();
 function ciz(){const y=yil(P),d=DN.reduce((a,b)=>y>=b.y-.5?b:a),go=2026-y,gs=(go>200?Math.round(go/10)*10:Math.round(go)).toLocaleString(DIL),b=VR.b.find(b=>y>=b.a&&y<b.b);
  $('yy').textContent=ad(yuv(y));$('yd').textContent=(b?T(b.ad)+', ':'')+(go<1?T('bugün'):DIL=='en'?gs+' years ago':gs+' yıl önce');$('yb').textContent=T(d.b);$('ym').textContent=T(d.m);
  $('z').value=P;$('z').setAttribute('aria-valuetext',ad(yuv(y))+', '+T(d.b));$('ger').disabled=P<=poz(DN[0].y)+.05;$('ile').disabled=d==DN[DN.length-1];
@@ -127,5 +127,5 @@ function dilKur(){DIL=dil();im='';if(!oy)$('oyna').textContent=T('Oynat');$('don
 new MutationObserver(()=>{if(dil()!=DIL)dilKur()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 new ResizeObserver(bant).observe($('bant'));addEventListener('keydown',e=>{if(e.key=='Escape')kart()});
 if(dar())$('bilgi').open=false;
-m.once('style.load',()=>{hazir=true;m.addLayer(uc,'yer');git('smyrna',0);dilKur()});
+m.once('style.load',()=>{hazir=true;m.addLayer(uc,'yer');git('kule',0);dilKur()});
 window.__uc={m,git:(y,g)=>{dur();P=Math.min(1000,poz(y)+.05);if(g)git(g,0);ciz()},N3,sec};
