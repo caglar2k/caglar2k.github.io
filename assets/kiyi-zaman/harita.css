@@ -12,6 +12,7 @@ button[aria-pressed=true],#oyna{background:var(--ink);color:var(--panel);border-
 #sev b{font-size:20px;font-variant-numeric:tabular-nums;white-space:nowrap}
 #kap{flex:1;position:relative;margin:8px 0 6px;border:1px solid var(--ink);border-top:0}#su{position:absolute;inset:auto 0 0;background:#5f9fb8}#bug{position:absolute;left:-4px;right:-4px;top:7%;border-top:2px dashed var(--brick)}
 #kon{position:absolute;left:10px;bottom:10px;margin:0;width:128px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:6px 8px 4px;font-size:12px;color:var(--soft);text-align:center;z-index:2}#kon svg{display:block;width:100%}
+#cizgi{position:absolute;left:10px;bottom:158px;z-index:2;max-width:236px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:7px 10px;font-size:13px;line-height:1.25;color:var(--ink);max-height:calc(100% - 450px);overflow:auto}#cizgi summary{font-weight:600}#cl{list-style:none;margin:7px 0 0;padding:0;display:grid;gap:5px}#cl li{display:grid;grid-template-columns:30px 1fr;gap:8px;align-items:center}#cl i{height:12px;border-radius:2px;border:1px solid #0003}
 #tam{position:absolute;right:10px;bottom:34px;z-index:2;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:5px 11px;text-decoration:none;font-size:14px}
 #hata{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);max-width:80%;margin:0;background:var(--ink);color:var(--panel);padding:8px 14px;border-radius:6px;font-size:14px;z-index:3}
 aside{grid-area:y;border-left:1px solid var(--line);overflow:auto;padding:16px 20px}
@@ -37,7 +38,7 @@ footer{grid-area:f;border-top:1px solid var(--line);padding:9px 20px 8px;padding
 .maplibregl-ctrl-bottom-left{left:142px}.maplibregl-ctrl-group button{border-radius:0;border-width:0}
 @media (max-width:760px){
  body{grid-template:"h" minmax(0,1fr) "y" auto "f" auto / minmax(0,1fr)}
- #sev,#kon{display:none}.maplibregl-ctrl-bottom-left{left:0}
+ #sev,#kon{display:none}.maplibregl-ctrl-bottom-left{left:0}#cizgi{left:8px;top:58px;bottom:auto;max-width:min(236px,68vw);max-height:calc(100% - 100px);padding:0 10px}#cizgi summary{min-height:40px;display:flex;align-items:center}#cizgi[open]{padding-bottom:8px}#cl{margin-top:0}
  #gor{left:0;right:0;top:0;padding:8px 10px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;pointer-events:auto}#gor::-webkit-scrollbar{display:none}#gor button{white-space:nowrap;min-height:40px;flex:none}
  .maplibregl-ctrl-top-right{top:52px}
  aside{border-left:0;border-top:1px solid var(--line);padding:0 14px;max-height:52dvh}

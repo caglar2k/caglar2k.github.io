@@ -1,12 +1,13 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex"><meta name="color-scheme" content="light dark"><meta name="referrer" content="strict-origin-when-cross-origin">
-<title>İzmir Zaman Haritası 1.2</title>
-<link rel="stylesheet" href="maplibre-gl.css"><link rel="stylesheet" href="harita.css?v=202612241600"><link rel="preload" href="veri.json?v=202612241600" as="fetch" crossorigin></head>
+<title>İzmir Zaman Haritası 1.2.1</title>
+<link rel="stylesheet" href="maplibre-gl.css"><link rel="stylesheet" href="harita.css?v=202612241830"><link rel="preload" href="veri.json?v=202612241830" as="fetch" crossorigin></head>
 <body>
 <div id="harita"><div id="m" role="region" aria-label="Harita / Map"></div>
 <div id="gor" role="group" aria-label="Görünüm / View"><button data-g="ege">Ege kıyıları</button><button data-g="bakircay">Bakırçay</button><button data-g="menderes">Efes ve Milet</button><button data-g="izmir">İzmir Körfezi</button><button data-g="korfez">İç körfez</button><button data-g="bayrakli">Bayraklı</button><button data-g="smyrna">Smyrna ve Konak</button></div>
 <div id="sev"><span data-t>Deniz seviyesi</span><b id="sd"></b><div id="kap"><div id="su"></div><div id="bug"></div></div><span data-t>Kırmızı çizgi: bugün</span></div>
+<details id="cizgi"><summary data-t>Haritadaki çizgiler</summary><ul id="cl"></ul></details>
 <figure id="kon"><svg id="ks" aria-hidden="true"></svg><figcaption data-t>İzmir ili içindeki yeri</figcaption></figure>
 <p id="hata" role="alert" hidden></p><a id="tam"></a></div>
 <aside id="yan"><button id="ac" aria-expanded="false" aria-controls="ic"><span class="yr" id="y1"></span><small id="y2"></small><span id="bas2"></span><i id="sm"></i></button>
@@ -18,4 +19,4 @@
 <footer><div id="ust"><button id="oyna">Oynat</button><button id="ger" data-t>Önceki dönem</button><button id="ile" data-t>Sonraki dönem</button><label><input type="checkbox" id="izle" checked> <span data-t>Harita döneme göre yakınlaşsın</span></label>
 <div id="yak" role="group" aria-label="Zaman çubuğu / Time bar"><button data-w="0,1000">20.000 yıl</button><button data-w="antik" data-t>Antik Çağ</button><button data-w="kent" data-t>1600–bugün</button><button id="yb" aria-label="Zaman çubuğunu yakınlaştır / Zoom in time">+</button><button id="yk" aria-label="Zaman çubuğunu uzaklaştır / Zoom out time">−</button></div></div>
 <div id="karot"><canvas id="kc"></canvas><input id="z" type="range" min="0" max="1000" step="0.05" value="0" aria-label="Zaman / Time"><div id="ib"></div></div><div id="olcek" aria-hidden="true"></div></footer>
-<script type="module" src="harita.js?v=202612241600"></script></body></html>
+<script type="module" src="harita.js?v=202612241830"></script></body></html>
