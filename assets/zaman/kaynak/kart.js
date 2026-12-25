@@ -23,6 +23,7 @@ function donemEk(n){if(n.t!='donem')return'';const O=OL.filter(o=>o.a>=n.a&&o.a<
 /* disaridan */
 export function ac(n,{buyut=false,sabit=true}={}){acik=true;su={n,sabit};if(buyut)buyuk=true;else if(sabit&&!buyuk)buyuk=false;yaz()}
 export function yapi(q){acik=true;const t=TIP.find(t=>t[0]==q.tp),n=q.id&&nid.get(q.id);if(n)return ac(n);buyuk=false;su={sabit:1,ad:T(q.ad),tarih:T(q.yil||''),tur:t?T(t[2]):'',r:t?t[1]:'#7c5a3c',m:q.g=='düşük'?(en()?'The date is uncertain.':'Tarihi kesin değil.'):''};yaz()}
+export const yonetici=q=>serbest({ad:L(q.ad),tur:(en()?'Ruler, ':'Yönetici, ')+(en()?q.de:q.d),tarih:ad(q.bas)+(q.bas==q.son?'':' – '+ad(q.son)),r:q.r,m:L(q.m)||''});
 export function serbest(o){acik=true;buyuk=false;su={sabit:1,...o};yaz()}
 /* zaman ilerledikce: olay anindaysa olay, degilse donem anlatimi */
 export function zaman(){if(!acik||su&&su.sabit&&!su.gecici)return;const y=S.y,d=DON.find(q=>y>=q.a&&y<q.b);let a=null;for(const q of ANL)if(q.y<=y+.5&&q.y>=d.a-1)a=q;const i=(a?a.y:d.id)+S.dil+d.id;if(su&&su.i==i&&!su.sabit)return;su={i,n:d,ad:a?L(a.b):L(d.ad),m:a?L(a.m):L(d.k),tarih:a?L(d.ad)+' · '+ad(a.y):tarih(d)};if(su.tarih)su.tarih=su.tarih.replace(' · ',', ');yaz()}

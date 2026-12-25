@@ -29,3 +29,8 @@ export const once=y=>{const g=2026-Math.floor(y+1e-4),s=(g>3000?Math.round(g/100
 export const gor=(p,y)=>y>=p.a&&y<=(p.b??9999)+.99;
 export const az=matchMedia('(prefers-reduced-motion:reduce)').matches,dar=()=>innerWidth<=760,dokun=matchMedia('(pointer:coarse)').matches;
 export const kac=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* yoneticiler: [devlet, ad, ad_en, bas, son, bantta, izmir, izmir_en]; bant bitisiktir, ayni yil basa gecenler o yili paylasir */
+const YR={Roma:['#993a34','Roman'],Bizans:['#6d5590','Byzantine'],'Aydınoğulları':['#3e7d68','Aydınids'],'Osmanlı':['#2f6b57','Ottoman']};
+export const YON=(IC.y||[]).map(q=>({d:q[0],ad:[q[1],q[2]],bas:q[3],son:q[4],a:q[5]??q[3],m:[q[6],q[7]],r:(YR[q[0]]||['#5b6f78'])[0],de:(YR[q[0]]||[0,q[0]])[1]}));
+YON.forEach((q,i)=>{let n=1,k=0;for(let j=i-1;j>=0&&Math.floor(YON[j].a)==q.a;j--)k++;for(let j=i+1;j<YON.length&&YON[j].a==q.a;j++)n++;q.x0=q.a+(k?k/(n+k):0)});YON.forEach((q,i)=>q.x1=YON[i+1]?YON[i+1].x0:1922.83);
