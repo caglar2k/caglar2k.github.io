@@ -9,6 +9,10 @@ const dar_=(r,d)=>{const I=iceri(r,d);if(!I)return null;for(let i=0;i<r.length;i
 export function adaKur(J,xy,adim=9){const G=new Map(),nokta=e=>{const r=[];let x=0,y=0;for(let i=0;i<e.length;i+=2){x+=e[i];y+=e[i+1];r.push(xy([J.o[0]+x/1e6,J.o[1]+y/1e6]))}return r};
  for(const[t,son,z,...H]of J.a){let g=G.get(son);if(!g)G.set(son,g={T:new Yigin(),Z:[]});const T=g.T,L=H.map(nokta);let k=0;const Z=L.map(r=>r.map(()=>typeof z=='number'?z:z[k++]));
   L.forEach((r,i)=>{if(alan(r)*(i?-1:1)<0){r.reverse();Z[i].reverse()}});
+  if(t==2){// ustu ortulu carsi sokagi: duvari yok, yalniz iki yana egimli cati
+    const r=L[0],I=L.length==1&&(dar_(r,2)||dar_(r,1.2)),q3=(p,q,s)=>{T.uc3([p[0],p[1],p[2]+p[3]],[q[0],q[1],q[2]+q[3]],[s[0],s[1],s[2]+s[3]],p[4]);g.Z.push(p[2],q[2],s[2])},N=L.map((h,i)=>h.map((p,j)=>[p[0],p[1],Z[i][j],4.9,'#c4a468']));
+    let U=N;if(I){const M=I.map((p,j)=>[p[0],p[1],Z[0][j],6.1,'#cdb07a']);for(let i=0;i<r.length;i++){const j=(i+1)%r.length;q3(N[0][i],N[0][j],M[j]);q3(N[0][i],M[j],M[i])}U=[M]}
+    const v=U.map(h=>h.map(p=>new M3.Vector2(p[0],p[1]))),F=U.flat();for(const[a,b,e]of M3.ShapeUtils.triangulateShape(v[0],v.slice(1)))q3(F[a],F[b],F[e]);continue}
   const R=L[0],c=h_(R[0][0],R[0][1]),B=t?9.6:5.9+c*1.3,A=alan(R),D=t?TAS:DUV,K=t?KRT:KR,duz=typeof z=='number',say=(n,q)=>{while(g.Z.length<T.P.length/3)g.Z.push(q)};
   const uc=(p,q,s,r,w)=>{T.uc3([p[0],p[1],p[2]+p[3]],[q[0],q[1],q[2]+q[3]],[s[0],s[1],s[2]+s[3]],r,w);g.Z.push(p[2],q[2],s[2])};
   // kucuk, duz ve tek parca yapida gercek kirma cati
