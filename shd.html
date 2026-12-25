@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="tr" data-lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>İzmir'de sıcak hava dalgaları | Çağlar Tükel</title>
+<meta name="description" content="İzmir'de sıcak hava dalgalarının 1991'den bugüne nasıl değiştiğini grafik ve haritalarla gösteren, düzenli güncellenen etkileşimli makale.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="İzmir'de sıcak hava dalgaları">
+<meta property="og:description" content="İzmir'de sıcak hava dalgalarının 1991'den bugüne nasıl değiştiğini grafik ve haritalarla gösteren, düzenli güncellenen etkileşimli makale.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@500;600&family=Source+Sans+3:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="assets/style.css?v=202612231700">
+<link rel="stylesheet" href="assets/shd/shd.css?v=20261217">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><a class="brand" href="index.html">Çağlar Tükel</a>
+<nav class="main" id="menu" aria-label="Menu">
+<a href="index.html"><span lang="tr">Ana sayfa</span><span lang="en">Home</span></a>
+<a href="about.html"><span lang="tr">Özgeçmiş</span><span lang="en">About</span></a>
+<div class="grp" data-current><button type="button" aria-expanded="false" aria-controls="m-iklim"><span lang="tr">İklim Çalışmaları</span><span lang="en">Climate Work</span></button><div class="sub" id="m-iklim"><a href="baraj.html"><span lang="tr">Baraj Verisi</span><span lang="en">Dam data</span></a><a href="shd.html" aria-current="page"><span lang="tr">Sıcak Hava Dalgaları</span><span lang="en">Heatwaves</span></a></div></div>
+<div class="grp"><button type="button" aria-expanded="false" aria-controls="m-harita"><span lang="tr">Haritalar</span><span lang="en">Maps</span></button><div class="sub" id="m-harita"><a href="izmir-3d.html"><span lang="tr">İzmir 3D</span><span lang="en">İzmir 3D</span></a><a href="kiyi-zaman.html"><span lang="tr">İzmir Zaman Haritası</span><span lang="en">İzmir Time Map</span></a></div></div>
+<a href="ugraslar.html"><span lang="tr">Uğraşlar</span><span lang="en">Interests</span></a>
+<a href="contact.html"><span lang="tr">İletişim</span><span lang="en">Contact</span></a>
+</nav>
+<span class="lang" role="group" aria-label="Language / Dil"><button type="button" data-set="tr" aria-pressed="true">TR</button><button type="button" data-set="en" aria-pressed="false">EN</button></span>
+<button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu"><span lang="tr">Menü</span><span lang="en">Menu</span></button></header>
+<main class="shd">
+<div class="pagehead"><p class="coord">İzmir · 1991'den bugüne · ERA5-Land</p>
+<h1>İzmir'de sıcak hava dalgaları</h1></div>
+<p class="giris">İzmir'de yazlar hep sıcaktı. Peki sıcak hava dalgaları (heatwave) gerçekten sıklaştı mı, yoksa bize mi öyle geliyor? Bu sayfa 1991'den bugüne her günün sıcaklığına bakarak soruyu basitten karmaşığa grafikler ve haritalarla yanıtlıyor. Yılı, yeri ve tanımı kendiniz değiştirebilirsiniz. İlk ayar hemen aşağıda: sıcaklık en az kaç gün sürerse dalga sayılsın?</p>
+<p class="guncel">Son veri günü: <span data-v="son_veri">2026-12-17</span></p>
+<div id="serit"></div>
+
+<div data-grafik="kartlar"></div>
+
+<details class="metin">
+<summary>
+<h2>1. Bir yaz ne kadar sıcak geçti?</h2>
+</summary>
+<p>En basit karşılaştırmayla başlayalım: bir günün sıcaklığı, o gün için olağan sayılan sıcaklıktan ne kadar farklı? "Olağan" için iklim biliminde 30 yıllık ortalama kullanılır. Buna iklim normali (climate normal) denir; bu sayfada dönem 1991–2020.</p>
+<p>Çizgi gri normalin üstüne çıktığında gün, mevsimine göre sıcaktır. Yıl seçerek kendi hatırladığınız yazlara bakabilirsiniz. Örneğin 2024'te yaz günlerinin onda dokuzu normalin üstündeydi.</p>
+</details>
+<div data-grafik="yil"></div>
+
+<details class="metin">
+<summary>
+<h2>2. Yazlar ısınıyor</h2>
+</summary>
+<p>Tek bir yaz yanıltıcı olabilir. Bütün yazları yan yana koyunca yıllık iniş çıkışların arkasındaki yön ortaya çıkar. Yaz gündüzleri on yılda ortalama <span data-v="gosterge_ozet.yaz_tmax.on_yilda" data-o="1">0,6</span> °C, yaz geceleri de <span data-v="gosterge_ozet.yaz_tmin.on_yilda" data-o="1">0,6</span> °C ısındı.</p>
+<p>Verideki en sıcak yaz 2024 yazıdır: gündüz sıcaklığı normalin yaklaşık 3 °C üstünde kaldı.</p>
+</details>
+<div data-grafik="yaz"></div>
+
+<details class="metin">
+<summary>
+<h2>3. Daha çok sıcak gün, daha çok sıcak gece</h2>
+</summary>
+<p>Ortalamadaki küçük bir artış, uçlarda büyük bir farka dönüşür. İl ortalamasının 35 °C'yi geçtiği gün sayısı yılda <span data-v="gosterge_ozet.sicak35.ilk10" data-o="0">6</span> günden <span data-v="gosterge_ozet.sicak35.son10" data-o="0">16</span> güne çıktı (ilk ve son on yılın ortalaması).</p>
+<p>Geceler de önemli. Sıcaklığın 20 °C'nin altına inmediği günlere tropik gece (tropical night) denir.<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup> Gece serinlemeyince vücut gündüzün yükünü atamaz. Bu gecelerin sayısı yılda <span data-v="gosterge_ozet.tropik.ilk10" data-o="0">27</span> iken <span data-v="gosterge_ozet.tropik.son10" data-o="0">59</span> oldu.</p>
+</details>
+<div data-grafik="sayac"></div>
+
+<details class="metin">
+<summary>
+<h2>4. Sıcak gün ne zaman dalgaya dönüşür?</h2>
+</summary>
+<p>Tek bir sıcak gün sıcak hava dalgası değildir. Dalga için üç koşul birlikte aranır:</p>
+<ul>
+<li><strong>Eşik (threshold):</strong> Gündüz sıcaklığı, o yerin yaz günlerinin en sıcak %10'unda olmalı. İl ortalaması için bu sınır <span data-v="esik.tmax" data-o="1">35,2</span> °C.</li>
+<li><strong>Gece (night-time heat):</strong> Gece sıcaklığı da en sıcak %10'da olmalı. Sınır <span data-v="esik.tmin" data-o="1">22,0</span> °C.</li>
+<li><strong>Süre (duration):</strong> İkisi birlikte en az <span data-v="sure_gun" data-o="0">3</span> gün art arda sürmeli. Bu süreyi grafiklerin üstündeki "En az süre" kutusundan değiştirebilirsiniz.</li>
+</ul>
+<p>Buna yüzdelik eşik (percentile threshold) denir. Sınırı sabit bir sayı değil, yerin kendi iklimi belirler; bu yüzden kıyı ile iç kesim adil biçimde karşılaştırılabilir. Takvimde açık renk gündüz sınırını aşan ama dalgaya dönüşmeyen günleri, koyu renk dalga günlerini gösterir.</p>
+</details>
+<div data-grafik="takvim"></div>
+
+<details class="metin">
+<summary>
+<h2>5. Sıcak hava dalgaları arttı mı?</h2>
+</summary>
+<p>Evet. En az <span data-v="sure_gun" data-o="0">3</span> gün koşuluyla 1991'den bu yana <span data-v="yontem.yuzdelik.toplam_sayi" data-o="0">28</span> dalga ve toplam <span data-v="yontem.yuzdelik.toplam_gun" data-o="0">131</span> dalga günü var. Yıllık ortalama dalga günü ilk on yılda <span data-v="yontem.yuzdelik.ozet.gun.ilk10" data-o="1">1,1</span>, son on yılda <span data-v="yontem.yuzdelik.ozet.gun.son10" data-o="1">5,9</span>.</p>
+<p>Artış her yıl düzenli değildir. Hiç dalga görülmeyen yıl sayısı <span data-v="yontem.yuzdelik.bos_yil" data-o="0">20</span>. En çok dalga günü olan yıl: <span data-v="yontem.yuzdelik.encok_yil" data-o="0">2010 ve 2025</span>. En sıcak yaz ise 2024'tü; yani en sıcak yaz ile en çok dalga görülen yaz aynı olmayabiliyor. Benzer bir sonuç Türkiye geneli için de bildirildi.<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+</details>
+<div data-grafik="egilim"></div>
+
+<details class="metin">
+<summary>
+<h2>6. Nerede daha çok arttı?</h2>
+</summary>
+<p>Şimdiye kadar bütün ile tek bir sayıyla baktık. Haritada her kare yaklaşık 9 km'lik bir alandır ve kendi eşiğiyle değerlendirilir. İlk on yıl ile son on yılı yan yana koyunca artışın ilin geneline yayıldığı ortaya çıkıyor. Verisi olan <span data-v="harita.sayilan" data-o="0">136</span> kareden dalga günü artanların sayısı: <span data-v="harita.artan" data-o="0">136</span>.</p>
+<p>Tanım haritayı da değiştirir. Yüzdelik eşikte artış en çok Karaburun gibi kıyı kesimlerinde ve Tire ile Ödemiş'in güneyindeki dağlık alanda görünür, çünkü orada olağandışı sayılan sınır daha düşüktür. Ölçüyü "mutlak eşik" yaparsanız öne Torbalı ve Selçuk gibi sıcak ovalar çıkar, Karaburun ve Çeşme'de ise hiç dalga görünmez. Birincisi "kendi alışkanlığına göre", ikincisi "derece olarak" sıcağı anlatır.</p>
+</details>
+<div data-grafik="harita"></div>
+
+<details class="metin">
+<summary>
+<h2>7. Tanım değişince sonuç değişir mi?</h2>
+</summary>
+<p>Sıcak hava dalgasının dünyada tek bir tanımı yoktur. Kurumlar farklı eşikler kullanır, bu yüzden "kaç dalga oldu" sorusunun yanıtı tanıma bağlıdır. Aynı veriye beş tanım uyguladık:</p>
+<div class="kaydir"><table>
+<thead>
+<tr>
+<th>Tanım</th>
+<th>Koşul</th>
+<th>En az süre</th>
+<th>Dönem</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Yüzdelik eşik (percentile), bu sayfanın temel tanımı</td>
+<td>Tmax ve Tmin yazın en sıcak %10'unda</td>
+<td>3 gün (ayarlanabilir)</td>
+<td>Haziran–Ağustos</td>
+</tr>
+<tr>
+<td>Mutlak eşik (absolute)</td>
+<td>Tmax &gt; 35 °C ve Tmin &gt; 20 °C</td>
+<td>3 gün</td>
+<td>Tüm yıl</td>
+</tr>
+<tr>
+<td>Anomali eşiği (anomaly), MGM yöntemi<sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup></td>
+<td>Tmax veya Tmin normalin en az 5 °C üstünde</td>
+<td>5 gün</td>
+<td>Mayıs–Ekim</td>
+</tr>
+<tr>
+<td>Görünen sıcaklık (apparent temperature), EuroHEAT uyarlaması<sup id="fnref:4"><a class="footnote-ref" href="#fn:4">4</a></sup></td>
+<td>Tapp ve Tmin yazın en yüksek %10'unda</td>
+<td>2 gün</td>
+<td>Haziran–Ağustos</td>
+</tr>
+<tr>
+<td>Yalnız gündüz, xclim uyarlaması<sup id="fnref:5"><a class="footnote-ref" href="#fn:5">5</a></sup></td>
+<td>Tmax yazın en sıcak %10'unda</td>
+<td>5 gün</td>
+<td>Tüm yıl</td>
+</tr>
+</tbody>
+</table></div>
+<p>Tmax günün en yüksek, Tmin en düşük sıcaklığıdır. Tapp, sıcaklık ve nemi birlikte hesaba katan görünen sıcaklıktır.</p>
+<p>Sayılar çok farklı: yüzdelik eşik <span data-v="yontem.yuzdelik.toplam_sayi" data-o="0">28</span>, mutlak eşik <span data-v="yontem.mutlak.toplam_sayi" data-o="0">60</span> dalga buluyor. Ama yön aynı: başlangıç ayarlarıyla yıllık dalga günü beş tanımda da arttı ve artış istatistiksel olarak anlamlı. Yani sonuç tek bir eşik seçimine bağlı değil.</p>
+</details>
+<div data-grafik="yontem"></div>
+
+<details class="metin">
+<summary>
+<h2>8. Kendi tanımınızı kurun</h2>
+</summary>
+<p>Süreyi değiştirmek tanımın yalnız bir parçasıdır. Burada "çok sıcak" sınırını da değiştirebilir, gece koşulunu açıp kapatabilirsiniz. Koşulları gevşettikçe dalga sayısı artar; ilk ve son on yıl arasındaki farkın nasıl değiştiğine dikkat edin.</p>
+</details>
+<div data-grafik="dene"></div>
+
+<details class="metin">
+<summary>
+<h2>9. En uzun ve en sıcak dalgalar</h2>
+</summary>
+<p>Bu grafik dalgaları tek tek gösterir. En uzunu <span data-v="yontem.yuzdelik.enuzun_tarih" data-o="0">8–20 Ağustos 2010</span> arasında <span data-v="yontem.yuzdelik.en_uzun" data-o="0">13</span> gün sürdü.</p>
+<p>İl ortalamasının en yüksek günlük değeri 25 Temmuz 2007'deki <span data-v="rekor.deger" data-o="1">40,3</span> °C'dir. O günün dalgası (24–27 Temmuz 2007) 4 gün sürdü. En az süreyi 5 güne çıkarırsanız bu dalga listeden düşer, çünkü öncesindeki ve sonrasındaki geceler eşiğin biraz altında kaldı. Tanım seçimi böyle küçük farklarla sonucu değiştirebilir.</p>
+</details>
+<div data-grafik="olay"></div>
+
+<details class="metin">
+<summary>
+<h2>Bu sayılar nasıl okunmalı?</h2>
+</summary>
+<ul>
+<li><strong>Süre uzadıkça olay azalır.</strong> En az 3 günle 28, 5 günle 10, 7 günle yalnız 5 dalga kalır. Dalga günündeki artış 2–5 gün seçeneklerinde istatistiksel olarak anlamlı, 6 ve 7 günde değildir; çünkü geriye çok az olay kalır.</li>
+<li><strong>Grafikler il ortalamasıdır.</strong> Dağ ve kıyı birlikte hesaba girer. Kent içinde bir istasyon aynı gün daha yüksek ölçebilir.</li>
+<li><strong>Reanalizdir.</strong> İstasyon ölçümünün yerini tutmaz, mahalle farklarını ve kentsel ısı adasını (urban heat island) göstermez.</li>
+<li><strong>Yakın günler gecikmeli gelir.</strong> Son günlerin verisi yaklaşık bir hafta geriden yayımlanır ve sonradan küçük düzeltmeler alabilir. Sıcak dönemi tamamlanmamış yıl, içi boş sütunla gösterilir ve eğilime katılmaz.</li>
+<li><strong>Tehlikeyi anlatır, riski değil.</strong> Kimin ne kadar etkilendiği yaşa, konuta, yeşil alana ve sağlık hizmetine erişime de bağlıdır.</li>
+</ul>
+</details>
+<details class="metin">
+<summary>
+<h2>Veri nasıl oluşuyor?</h2>
+</summary>
+<p>Bu sayfadaki her sayının arkasında bir harita var. ERA5, yer istasyonu, uydu ve balon gözlemlerini bir hava modeliyle birleştirerek geçmişin havasını yeniden kurar. Buna reanaliz (reanalysis) denir. ERA5-Land bu bilgiyi kara yüzeyi için yaklaşık 9 km'lik karelere (grid cell) indirir.<sup id="fnref:6"><a class="footnote-ref" href="#fn:6">6</a></sup> Sıcaklık üç adımda bu sayfaya gelir:</p>
+<ul>
+<li><strong>Saatlik (hourly):</strong> Her kare için günün her saatinde bir sıcaklık vardır.</li>
+<li><strong>Günlük (daily):</strong> 24 saatin en yükseği günün Tmax'ı, en düşüğü Tmin'i olur.</li>
+<li><strong>İl ortalaması (area average):</strong> Karelerin alana göre ortalaması, İzmir'in o günkü tek sayısını verir.</li>
+</ul>
+<p>Aynı işlem 1 Ocak 1991'den beri her gün için yapıldı: toplam <span data-v="gun_sayisi" data-o="0">13.135</span> gün. Aşağıda bu adımları tek bir günde, 25 Temmuz 2007'de izleyebilirsiniz.</p>
+</details>
+<div data-grafik="veri"></div>
+
+<details class="metin">
+<summary>
+<h2>Veri ve yöntem</h2>
+</summary>
+<p>Bu sayfadaki bütün veriler açık kaynaklıdır (open data). Günlük en yüksek ve en düşük sıcaklık, Google Earth Engine üzerindeki ERA5-Land günlük veri setinden alınır. Veride gün evrensel saate (UTC) göre bölünür; Türkiye saatiyle 03:00'te başlar.<sup id="fnref:7"><a class="footnote-ref" href="#fn:7">7</a></sup> İl ve ilçe sınırları geoBoundaries veri setindendir.<sup id="fnref:8"><a class="footnote-ref" href="#fn:8">8</a></sup></p>
+<p>Normal, her takvim gününün 1991–2020 ortalamasının 31 günlük hareketli ortalamayla (moving average) yumuşatılmış halidir. Yüzdelik sınırlar 1991–2020 yaz günlerinden (Haziran–Ağustos) hesaplanır; haritada her hücrenin kendi sınırı vardır. Eğilim doğrusal eğimle, anlamlılığı Mann-Kendall testiyle hesaplanır.</p>
+<p>ERA5-Land yalnız kara sayılan hücrelerde değer üretir. Bu yüzden Konak ve Balçova gibi küçük kıyı ilçelerinde boşluklar vardır. Aşağıdaki harita 30 yazın ortalamasını gösterir; ham veriyi, boşlukların komşu hücrelerle doldurulmuş (gap-filled) haliyle karşılaştırabilirsiniz.</p>
+</details>
+<div data-grafik="hucre"></div>
+
+<p>Bu sayfa Copernicus İklim Değişikliği Servisi bilgilerini içerir (contains modified Copernicus Climate Change Service information). Avrupa Komisyonu ve ECMWF bu bilgilerin kullanımından sorumlu değildir.</p>
+<details class="terimler"><summary>Terimler (glossary)</summary><div class="kaydir"><table>
+<thead>
+<tr>
+<th>Türkçe</th>
+<th>English</th>
+<th>Anlamı</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sıcak hava dalgası (SHD)</td>
+<td>Heatwave</td>
+<td>Sıcaklığın olağandışı yüksek bir düzeyde en az birkaç ardışık gün kaldığı dönem.</td>
+</tr>
+<tr>
+<td>Yüzdelik eşik</td>
+<td>Percentile threshold</td>
+<td>Yaz günlerinin en sıcak %10'unu ayıran değer (P90).</td>
+</tr>
+<tr>
+<td>İklim normali</td>
+<td>Climate normal</td>
+<td>1991–2020 ortalaması; "olağan" sıcaklığın ölçüsü.</td>
+</tr>
+<tr>
+<td>Tropik gece</td>
+<td>Tropical night</td>
+<td>En düşük sıcaklığın 20 °C'nin altına inmediği gün.</td>
+</tr>
+<tr>
+<td>Reanaliz</td>
+<td>Reanalysis</td>
+<td>Gözlemlerle hava modelini birleştirerek geçmişi kesintisiz yeniden kuran veri.</td>
+</tr>
+<tr>
+<td>Hücre</td>
+<td>Grid cell</td>
+<td>Verinin tek bir değer verdiği yaklaşık 9 × 9 km'lik kare.</td>
+</tr>
+<tr>
+<td>Görünen sıcaklık</td>
+<td>Apparent temperature</td>
+<td>Sıcaklık ve nemin birlikte hissettirdiği değer (Tapp).</td>
+</tr>
+<tr>
+<td>Tmax, Tmin</td>
+<td>Daily maximum, minimum temperature</td>
+<td>Günün en yüksek ve en düşük sıcaklığı.</td>
+</tr>
+</tbody>
+</table></div></details>
+<h2 id="kaynaklar">Kaynaklar</h2>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:1">
+<p>ETCCDI, Climate Change Indices: Definitions of the 27 core indices (TR, tropical nights). <a href="https://etccdi.pacificclimate.org/list_27_indices.shtml&#160;">https://etccdi.pacificclimate.org/list_27_indices.shtml&#160;</a><a class="footnote-backref" href="#fnref:1" title="Metne dön">&#8617;</a></p>
+</li>
+<li id="fn:2">
+<p>Karakaya, T. ve Önol, B. (2026). Multidecadal Heatwave Magnitude Variability of Türkiye. EGU General Assembly 2026, EGU26-14320. <a href="https://meetingorganizer.copernicus.org/EGU26/EGU26-14320.html&#160;">https://meetingorganizer.copernicus.org/EGU26/EGU26-14320.html&#160;</a><a class="footnote-backref" href="#fnref:2" title="Metne dön">&#8617;</a></p>
+</li>
+<li id="fn:3">
+<p>Meteoroloji Genel Müdürlüğü (2026). 2025 Yılı Türkiye İklim Değerlendirmesi, s. 18-19. <a href="https://www.mgm.gov.tr/FILES/iklim/yillikiklim/2025-iklim-raporu.pdf">https://www.mgm.gov.tr/FILES/iklim/yillikiklim/2025-iklim-raporu.pdf</a> (Yalnız yöntem tanımı kullanıldı.)&#160;<a class="footnote-backref" href="#fnref:3" title="Metne dön">&#8617;</a></p>
+</li>
+<li id="fn:4">
+<p>CLIMAAX Handbook, Heatwave hazard assessment using EuroHEAT methodology. <a href="https://climaax.github.io/crabook-test/notebooks/workflows/HEATWAVES/02_Heatwave_indicators/hazard_assessment_euroheat.html">https://climaax.github.io/crabook-test/notebooks/workflows/HEATWAVES/02_Heatwave_indicators/hazard_assessment_euroheat.html</a> (Özgün tanım eşiği her ay için ayrı hesaplar; burada Haziran–Ağustos için tek eşik kullanılır.)&#160;<a class="footnote-backref" href="#fnref:4" title="Metne dön">&#8617;</a></p>
+</li>
+<li id="fn:5">
+<p>xclim, heat_wave_index göstergesi. <a href="https://xclim.readthedocs.io/">https://xclim.readthedocs.io/</a> (Varsayılan 25 °C eşiği İzmir için düşük kaldığından yerel P90 kullanılır.)&#160;<a class="footnote-backref" href="#fnref:5" title="Metne dön">&#8617;</a></p>
+</li>
+<li id="fn:6">
+<p>Muñoz-Sabater, J. ve ark. (2021). ERA5-Land: a state-of-the-art global reanalysis dataset for land applications. Earth System Science Data, 13, 4349-4383. <a href="https://doi.org/10.5194/essd-13-4349-2021&#160;">https://doi.org/10.5194/essd-13-4349-2021&#160;</a><a class="footnote-backref" href="#fnref:6" title="Metne dön">&#8617;</a></p>
+</li>
+<li id="fn:7">
+<p>Muñoz Sabater, J. (2019). ERA5-Land hourly data from 1950 to present. Copernicus Climate Change Service (C3S) Climate Data Store. <a href="https://doi.org/10.24381/cds.e2161bac">https://doi.org/10.24381/cds.e2161bac</a>. Earth Engine günlük sürümü: <a href="https://developers.google.com/earth-engine/datasets/catalog/ECMWF_ERA5_LAND_DAILY_AGGR&#160;">https://developers.google.com/earth-engine/datasets/catalog/ECMWF_ERA5_LAND_DAILY_AGGR&#160;</a><a class="footnote-backref" href="#fnref:7" title="Metne dön">&#8617;</a></p>
+</li>
+<li id="fn:8">
+<p>Runfola, D. ve ark. (2020). geoBoundaries: A global database of political administrative boundaries. PLoS ONE, 15(4), e0231866. <a href="https://doi.org/10.1371/journal.pone.0231866&#160;">https://doi.org/10.1371/journal.pone.0231866&#160;</a><a class="footnote-backref" href="#fnref:8" title="Metne dön">&#8617;</a></p>
+</li>
+</ol>
+</div>
+</main>
+<footer class="bot"><p><span lang="tr">Bu kişisel bir web sitesidir ve İzmir Büyükşehir Belediyesi'nin resmî görüşlerini yansıtmaz.</span><span lang="en">This is a personal website and does not reflect the official views of İzmir Metropolitan Municipality.</span></p><p>© 2026 Çağlar Tükel</p></footer>
+</div>
+<script src="assets/site.js?v=202612231700"></script>
+<script src="assets/shd/shd.js?v=20261217"></script>
+</body>
+</html>
