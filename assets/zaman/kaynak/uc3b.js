@@ -3,9 +3,10 @@ import * as M3 from './model.js';
 import {S,VR,V,KOK,az,dar,gor} from './cekirdek.js';
 import {DOKU,DEM,UCJ} from './stil.js';
 import {dokuKur,icte} from './doku.js';
+import {adaKur} from './ada.js';
 export async function kur(m,ML){
 const UC=await(await fetch(KOK+UCJ+'?v='+V)).json(),SK=UC.kule;
-let acik=false,gunSaat={};const ayar={saat:1000,gun:'2026-06-21',bina:true,ab:1.5};
+let acik=false,gunSaat={};const ayar={ada:true,plan:false,saat:1000,gun:'2026-06-21',bina:true,ab:1.5};
 const O=ML.MercatorCoordinate.fromLngLat([SK[0],SK[1]],0),s1=O.meterInMercatorCoordinateUnits();
 const xy=c=>{const q=ML.MercatorCoordinate.fromLngLat([c[0],c[1]],0);return[(q.x-O.x)/s1,-(q.y-O.y)/s1,c[2]||0]};
 const N3=[],AGC=[];let bay,bayN,bayT=0,sahne,kamera,cizer,gunes,gok,PM=new M3.Matrix4(),kuleM,AB=1.5,zemin,golgeAc=true,agacAc=true,gd=true,izo=false,ABk=1.5,DK=null;
@@ -36,7 +37,9 @@ const uc={id:'uc',type:'custom',renderingMode:'3d',onAdd(map,gl){kamera=new M3.C
   for(const n of N3){if(!n.o.visible)continue;const k=az?1:Math.min(1,Math.max(0,(t-n.t)/900)),e=n.h?1-Math.pow(1-k,3):1-Math.pow(k,2);n.o.scale.set(1,1,Math.max(.001,e));if(k<1)dev=1;else if(!n.h){n.o.visible=false;gd=true}}
   const cv=m.getCanvas();cizer.setPixelRatio(1);cizer.setViewport(0,0,cv.width,cv.height);
   const g=golgeAc&&gunes.intensity>.05;zemin.visible=g;if(g){const mk=xy([m.getCenter().lng,m.getCenter().lat]),R=Math.max(45,Math.min(1900,1.25*78271*.7835/2**m.getZoom()*Math.max(innerWidth,700)/1.6)),im=[Math.round(mk[0]/R*6),Math.round(mk[1]/R*6),Math.round(Math.log2(R)*4)].join();if(im!=gk||gd||dev){gk=im;gd=false;const z=m.queryTerrainElevation?.(m.getCenter())||0,c=gunes.shadow.camera,u=gunes.y0;gunes.target.position.set(mk[0],mk[1],z);gunes.position.set(mk[0]+u[0]*3000,mk[1]+u[1]*3000,z+u[2]*3000);gunes.target.updateMatrixWorld();c.left=c.bottom=-R;c.right=c.top=R;c.near=3000-1.6*R-350;c.far=3000+1.6*R+350;gunes.shadow.normalBias=R/2048*2.5+.03;gunes.shadow.bias=-(R/2048*2+.05)/(3.2*R+700);c.updateProjectionMatrix();gunes.shadow.radius=R<150?3:1.5;for(const a of AGC)a.o.castShadow=R<620;cizer.shadowMap.needsUpdate=true}}
-  for(const a of AGC)a.o.count=Math.ceil(a.v.length*(m.getZoom()<13.6?.3:m.getZoom()<15?.6:1));
+  for(const a of AGC)a.o.count=Math.ceil((ayar.ada&&a.dis!=null&&S.y>=1876&&S.y<1950?a.dis:a.v.length)*(m.getZoom()<13.6?.3:m.getZoom()<15?.6:1));
+  // uzaktan golge haritasi kaba kalir; alcak catilar kendi golgesinde kararmasin
+  {const g=m.getZoom()>14.9;for(const n of N3)if(n.ada)n.o.receiveShadow=g;if(!g&&N3.some(n=>n.ada&&n.h))zemin.visible=false}
   if(bay&&bayN.o.visible&&!az&&m.getZoom()>14.3&&!document.hidden){bay.dalga(t/1000);if(!bayT)bayT=setTimeout(()=>{bayT=0;m.triggerRepaint()},33)}
   cizer.resetState();cizer.render(sahne,kamera);cizer.resetState();if(dev)m.triggerRepaint();}};
 let gk='';
@@ -50,7 +53,13 @@ function isik(){const[Y,A,G_]=ayar.gun.split('-').map(Number);if(!Y)return;const
  m.setLight({anchor:'map',position:[1.3,q.az,Math.min(88,90-q.al)],color:hx(kr([255,190,140],[255,246,230],ss(0,20,q.al))),intensity:.12+.36*al});
  m.setSky({'sky-color':hx(kr(kr([10,20,44],[112,132,176],kiz),[143,192,220],gun)),'horizon-color':hx(kr(kr([24,36,66],[243,166,112],kiz),[234,242,241],ss(1,16,q.al))),'fog-color':hx(kr(kr([18,28,52],[204,164,146],kiz),[223,233,234],ss(1,16,q.al))),'fog-ground-blend':.72,'horizon-fog-blend':.7,'sky-horizon-blend':.8,'atmosphere-blend':0});m.triggerRepaint()}
 function abarti(e){AB=e;for(const n of N3){if(n.z){n.o.position.z=n.z*e}else M3.abart(n.o,e)}if(zemin)M3.abart(zemin,e);{const M=new M3.Matrix4();for(const a of AGC){a.v.forEach(([x,y,z,h],i)=>{const k=.92+(h*17%1)*.7;M.makeRotationZ(h*50).scale(new M3.Vector3(k,k,k*(.85+(h*13%1)*.35))).setPosition(x,y,z*e-.4);a.o.setMatrixAt(i,M)});a.o.instanceMatrix.needsUpdate=true;a.o.computeBoundingSphere()}}gd=true;if(acik){arazi();DK&&DK.yenile()}m.triggerRepaint()}
-function durum(){const y=S.y,t=performance.now();DK&&DK.goster(ayar.bina&&y>=1950);binalar();for(const a of AGC)a.o.visible=agacAc&&gor(a,y);for(const n of N3){const h=gor(n,y+.001)?1:0;if(h!=n.h){n.h=h;n.t=t+(h?Math.random()*250:0);if(h)n.o.visible=true}}gd=true;m.triggerRepaint()}
+/* 1876 yapi adalari: her bitis yili icin bir ag; yanginda yanacaklar o gun kizarir */
+const adaM=M3.yuzey(),adaR=M3.yuzey();let adaV=false;
+function ada(J){if(adaV)return;adaV=true;
+ {const K=new Map(),q=50;for(const[t,s,z,e]of J.a){const r=[];let x=0,y=0,a=1e9,b=-1e9,c=1e9,d=-1e9;for(let i=0;i<e.length;i+=2){x+=e[i];y+=e[i+1];const p=xy([J.o[0]+x/1e6,J.o[1]+y/1e6]);r.push(p);a=Math.min(a,p[0]);b=Math.max(b,p[0]);c=Math.min(c,p[1]);d=Math.max(d,p[1])}for(let i=Math.floor(a/q);i<=b/q;i++)for(let j=Math.floor(c/q);j<=d/q;j++){const k=i+','+j;K.has(k)?K.get(k).push(r):K.set(k,[r])}}
+  const ic=([x,y])=>(K.get(Math.floor(x/q)+','+Math.floor(y/q))||[]).some(r=>icte([x,y],r));for(const a of AGC){const D=[],I=[];for(const v of a.v)(ic(v)?I:D).push(v);a.v=[...D,...I];a.dis=D.length}abarti(AB)}
+for(const[son,g]of adaKur(J,xy,dar()?14:9)){const n=ekle(new M3.Mesh(g,son==1922.72?adaR:adaM),1876,son-.992,{ada:1});n.z=0;n.o.castShadow=n.o.receiveShadow=true;M3.abart(n.o,AB)}durum()}
+function durum(){const y=S.y,t=performance.now();DK&&DK.goster(ayar.bina&&y>=1950&&!ayar.plan);binalar();for(const a of AGC)a.o.visible=agacAc&&!ayar.plan&&gor(a,y);adaR.color.set(y>=1922.69?'#ff7d4d':'#ffffff');for(const n of N3){const h=gor(n,y+.001)&&(!n.ada||ayar.ada&&!ayar.plan)?1:0;if(h!=n.h){n.h=h;n.t=t+(h?Math.random()*250:0);if(h)n.o.visible=true}}gd=true;m.triggerRepaint()}
 const arazi=()=>m.setTerrain(acik&&ayar.arazi!==false?{source:'arazi',exaggeration:AB}:null);
 const MD=.7835*111320,TN=[...UC.bp.map(b=>({c:b.c,h:b.p[0].map(q=>[b.c[0]+q[0]/MD,b.c[1]+q[1]/111320])})),{c:[SK[0],SK[1]],h:[0,1,2,3,4,5,6,7].map(i=>[SK[0]+Math.cos(i*Math.PI/4)*8.5/MD,SK[1]+Math.sin(i*Math.PI/4)*8.5/111320])}];
 /* bugunku kent: gorunen OSM karolarindaki binalar ve yesil alanlar doku kurucusuna verilir. Tarihi yapilarin yeri bos birakilir */
@@ -62,7 +71,7 @@ function binalar(){if(!acik||!DK||!ayar.bina||S.y<1950||!yeniK||m.getZoom()<14||
   if(TN.some(t=>t.c[0]>a-3e-4&&t.c[0]<b+3e-4&&t.c[1]>c-3e-4&&t.c[1]<d+3e-4&&(icte(t.c,h)||icte(o,t.h))))continue;C.push(p)}
  for(const f of m.querySourceFeatures('osm',{sourceLayer:'land',filter:['in',['get','kind'],['literal',YS]]}))for(const p of C_(f))Y.push([f.properties.kind,p]);
  DK.ekle(C,Y)}
-const sec=e=>{const r=m.getContainer().getBoundingClientRect(),x=e.point.x/r.width*2-1,y=1-e.point.y/r.height*2,I=PM.clone().invert(),a=new M3.Vector3(x,y,-1).applyMatrix4(I),b=new M3.Vector3(x,y,1).applyMatrix4(I),R=new M3.Raycaster(a,b.clone().sub(a).normalize());return R.intersectObjects(N3.filter(n=>n.h).map(n=>n.o),true).map(h=>N3.find(n=>{let o=h.object;while(o){if(o==n.o)return 1;o=o.parent}}))[0]};
+const sec=e=>{const r=m.getContainer().getBoundingClientRect(),x=e.point.x/r.width*2-1,y=1-e.point.y/r.height*2,I=PM.clone().invert(),a=new M3.Vector3(x,y,-1).applyMatrix4(I),b=new M3.Vector3(x,y,1).applyMatrix4(I),R=new M3.Raycaster(a,b.clone().sub(a).normalize());return R.intersectObjects(N3.filter(n=>n.h&&!n.ada).map(n=>n.o),true).map(h=>N3.find(n=>{let o=h.object;while(o){if(o==n.o)return 1;o=o.parent}}))[0]};
 
 /* haritaya ekle */
 for(const[k,v]of Object.entries(DOKU(UC)))m.addSource(k,v);
@@ -73,7 +82,7 @@ m.addLayer({id:'dogay',type:'raster',source:'dogay',layout:g,paint:{'raster-fade
 m.addLayer({id:'golge',type:'hillshade',source:'golge',layout:g,paint:{'hillshade-exaggeration':.42,'hillshade-illumination-anchor':'map','hillshade-shadow-color':'#5f5440','hillshade-highlight-color':'#fffbea','hillshade-accent-color':'#7d7355'}},'deniz0');
 m.addLayer(uc,'yapi');m.on('idle',binalar);
 const G3=Object.fromEntries(N3.filter(n=>n.i>=0).map(n=>[n.i,n]));
-return{ayar,UC,SK,sec,durum,
+return{ayar,UC,SK,sec,durum,ada,
  ac(v){if(v==acik)return;acik=v;for(const l of['golge','uc'])m.setLayoutProperty(l,'visibility',v?'visible':'none');arazi();if(v){isik();durum()}else{m.setLight({anchor:'viewport',position:[1.15,210,30],color:'#ffffff',intensity:.5});m.setPaintProperty('gece','background-opacity',0)}},
  acik:()=>acik,isik(){isik();return gunSaat},abarti(e){ABk=e;if(!izo)abarti(e)},
  /* izometrik: olcu her yerde ayni, yukseklik abartilmaz */

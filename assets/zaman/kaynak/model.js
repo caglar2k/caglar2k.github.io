@@ -1,7 +1,7 @@
 // Sayfadaki 3B modeller: Saat Kulesi ayrintili, digerleri yapi turunu anlatan semalar. Birim metre, z yukari.
 import {ShapeUtils,BufferGeometry,Float32BufferAttribute,BoxGeometry,CylinderGeometry,SphereGeometry,ExtrudeGeometry,Shape,Path,Color,Mesh,Group,Scene,Camera,Matrix4,WebGLRenderer,HemisphereLight,DirectionalLight,MeshStandardMaterial,MeshLambertMaterial,CanvasTexture,RepeatWrapping,SRGBColorSpace,PlaneGeometry,CircleGeometry,LatheGeometry,Vector2,InstancedMesh,Raycaster,Vector3,DoubleSide,ShadowMaterial,PCFShadowMap} from 'three';
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-export {Mesh,Group,Scene,Camera,Matrix4,WebGLRenderer,HemisphereLight,DirectionalLight,MeshLambertMaterial,Raycaster,Vector3,DoubleSide,ShadowMaterial,PCFShadowMap,BufferGeometry,Float32BufferAttribute};
+export {ShapeUtils,Vector2,Mesh,Group,Scene,Camera,Matrix4,WebGLRenderer,HemisphereLight,DirectionalLight,MeshLambertMaterial,Raycaster,Vector3,DoubleSide,ShadowMaterial,PCFShadowMap,BufferGeometry,Float32BufferAttribute};
 const PI=Math.PI;
 // parca toplayici: her geometriye renk verip tek agda birlestirir
 export class Top{constructor(){this.g=[];this.zt=0}
