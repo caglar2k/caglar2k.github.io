@@ -12,7 +12,7 @@ export class Top{constructor(){this.g=[];this.zt=0}
  kub(x,y,z,r,re,bas=1,n=20){return this.ek(new SphereGeometry(r,n,Math.ceil(n/2),0,2*PI,0,PI/2).rotateX(PI/2).scale(1,1,bas).translate(x,y,z),re)}
  bit(){return mergeGeometries(this.g)}}
 // kemerli pano: genislik w, yukseklik h, n kemer; xz duzleminde, d kalinlik
-function pano(w,h,n,kw,ay,ust,d,sivri=0){const s=new Shape();s.moveTo(-w/2,0);s.lineTo(w/2,0);s.lineTo(w/2,h);s.lineTo(-w/2,h);for(let i=0;i<n;i++){const cx=-w/2+w*(i+.5)/n,p=new Path();p.moveTo(cx-kw/2,ay);p.lineTo(cx+kw/2,ay);p.lineTo(cx+kw/2,ust);if(sivri){p.quadraticCurveTo(cx+kw*.52,ust+kw*.5,cx,ust+kw*.85);p.quadraticCurveTo(cx-kw*.52,ust+kw*.5,cx-kw/2,ust)}else p.absarc(cx,ust,kw/2,0,PI,false);p.lineTo(cx-kw/2,ay);s.holes.push(p)}
+export function pano(w,h,n,kw,ay,ust,d,sivri=0){const s=new Shape();s.moveTo(-w/2,0);s.lineTo(w/2,0);s.lineTo(w/2,h);s.lineTo(-w/2,h);for(let i=0;i<n;i++){const cx=-w/2+w*(i+.5)/n,p=new Path();p.moveTo(cx-kw/2,ay);p.lineTo(cx+kw/2,ay);p.lineTo(cx+kw/2,ust);if(sivri){p.quadraticCurveTo(cx+kw*.52,ust+kw*.5,cx,ust+kw*.85);p.quadraticCurveTo(cx-kw*.52,ust+kw*.5,cx-kw/2,ust)}else p.absarc(cx,ust,kw/2,0,PI,false);p.lineTo(cx-kw/2,ay);s.holes.push(p)}
  return new ExtrudeGeometry(s,{depth:d,bevelEnabled:false,curveSegments:7}).rotateX(PI/2)}
 const cevre=(T,r,n,z,f)=>{for(let i=0;i<n;i++){const a=i*2*PI/n;T.ek(f(i).translate(0,-r,0).rotateZ(a).translate(0,0,z),f.r)}};
 const mazgal=(T,r,n,z,adet,w,h,renk,cx=0,cy=0)=>{const kn=2*r*Math.tan(PI/n);for(let i=0;i<n;i++)for(let k=0;k<adet;k++)T.ek(new BoxGeometry(w,.16,h).translate(-kn/2+kn*(k+.5)/adet,-r+.08,h/2).rotateZ(i*2*PI/n).translate(cx,cy,z),renk)};
