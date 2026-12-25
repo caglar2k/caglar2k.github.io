@@ -22,8 +22,9 @@ m.on('error',e=>{if(e.sourceId!='osm'){console.warn(e.error&&e.error.message);re
 const pay=()=>{const k=K.gorunen();if(!k)return{top:20,bottom:20,left:20,right:20};return dar()?{top:60,bottom:Math.min(k.offsetHeight,m.getContainer().clientHeight*.45)+10,left:10,right:10}:{top:30,bottom:30,left:k.offsetWidth+30,right:60}};
 m.setVerticalFieldOfView(FOV());
 const egik=z=>z>=13,egim=p=>ucAc?p:IZE;
+const IZG={smyrna:[[27.1352,38.4203],15.3,IZY],bayrakli:[[27.1702,38.4645],14.4,18]};
 let ucusT=0;const ucus=(o,s=1700)=>{ucusT=performance.now()+(az?0:s)+200;return{...o,duration:az||s===0?0:s}};
-export function gorunum(g,s){hedef=g;const b=G[g],p=pay(),c=m.cameraForBounds(b,{padding:{top:Math.min(p.top,60),bottom:p.bottom,left:p.left,right:p.right},maxZoom:15});if(!c)return;const e=egik(c.zoom);m.easeTo(ucus({center:c.center,zoom:c.zoom+(e?.25:0),pitch:e?egim(50):0,bearing:e?(g=='bayrakli'?18:ucAc?75:IZY):0,padding:p,essential:true},s))}
+export function gorunum(g,s){hedef=g;if(!ucAc&&IZG[g]){const[c,z,b]=IZG[g];return m.easeTo(ucus({center:c,zoom:z-(dar()?.6:0),pitch:IZE,bearing:b,padding:pay(),essential:true},s))}const b=G[g],p=pay(),c=m.cameraForBounds(b,{padding:{top:Math.min(p.top,60),bottom:p.bottom,left:p.left,right:p.right},maxZoom:15});if(!c)return;const e=egik(c.zoom);m.easeTo(ucus({center:c.center,zoom:c.zoom+(e?.25:0),pitch:e?egim(50):0,bearing:e?(g=='bayrakli'?18:ucAc?75:IZY):0,padding:p,essential:true},s))}
 function yere(n,s){if(!n.c)return;n.t??='yapi';hedef='';const k=KAM[n.id]||{},z=(k.zoom||(turu(n)[0]=='kent'?10.6:n.z)||13)-(dar()&&(n.z||13)>12?.55:0);m.flyTo(ucus({center:n.c,zoom:z,pitch:egik(z)?egim(k.pitch??52):0,bearing:egik(z)?(k.bearing??IZY):0,padding:pay(),essential:true,curve:1.3},s??2300))}
 m.on('dragstart',()=>{izle=false});m.on('wheel',()=>{izle=false});
 /* ---- secim ---- */
