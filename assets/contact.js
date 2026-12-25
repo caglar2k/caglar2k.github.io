@@ -12,7 +12,7 @@
     e.preventDefault();
     var d=Object.fromEntries(new FormData(form));
     d.access_key=ACCESS_KEY;
-    d.subject="caglar.ca iletişim formu: "+d.name;
+    d.subject=(form.getAttribute("data-konu")||"caglar.ca iletişim formu")+": "+d.name;
     btn.disabled=true; show("sending");
     fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(d)})
       .then(function(r){return r.json().then(function(j){if(!r.ok||!j.success){throw new Error(j.message||r.status)}})})
