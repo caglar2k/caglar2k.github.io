@@ -64,7 +64,7 @@ for(const[son,g]of adaKur(J,xy,dar()?14:9)){const n=ekle(new M3.Mesh(g,son==1922
 const YR=[['bay',27.1699,38.4646],['yes',27.21396,38.44153]];let orenD=null;const orenV={};
 async function oren(){if(!acik||m.getZoom()<13)return;const c=m.getCenter();for(const[k,lo,la]of YR){if(orenV[k]||Math.hypot((c.lng-lo)*.78,c.lat-la)>.022)continue;orenV[k]=1;
  try{const[Q,J]=await(orenD||=Promise.all([import('./oren.js'),fetch(KOK+'oren.json?v='+V).then(r=>{if(!r.ok)throw new Error('oren '+r.status);return r.json()})])),d=J[k],o=xy(d.o),mt=M3.yuzey(),sm=new M3.MeshLambertMaterial({vertexColors:true,side:M3.DoubleSide,transparent:true,opacity:.5}),ko=(g,a,b,ek={},u=mt)=>{const n=ekle(new M3.Mesh(g,u),a,b,{id:k=='bay'?'ol-eski-smyrna':'ol-yesilova',dusuk:1,...ek});n.z=0;n.o.castShadow=!ek.yer;n.o.receiveShadow=true;M3.abart(n.o,AB)},yer={yer:1};
-  if(k=='bay'){const s=Q.smyrna(d,o),e=Q.ilkSmyrna(d,o);ko(Q.zemin(d.zemin,o,'#cbb48d','#c6ae86'),-1050,-301,yer);ko(e.ku,-1050,-676);ko(e.sur,-850,-676);ko(s.sok,-675,-301,yer);ko(s.ev,-675,-301);ko(s.sur,-675,-546);ko(s.surT,-675,-546,{},sm);ko(Q.athena(d,o),-640,-546)}
+  if(k=='bay'){const s=Q.smyrna(d,o),e=Q.ilkSmyrna(d,o);const t=Q.tuncKoy(d,o),H={id:'ol-bayrakli-hoyuk'},I={id:'ol-iyon-smyrna'};ko(Q.zemin(d.zemin,o,'#cbb48d','#c6ae86'),-3000,-301,yer);ko(t.ev,-3000,-1051,H);ko(t.ek,-3000,-1051,H);ko(e.ku,-1050,-701);ko(e.sur,-850,-701);ko(s.sok,-700,-301,{...yer,...I});ko(s.ev,-700,-301,I);ko(s.sur,-700,-546,I);ko(s.surT,-700,-546,I,sm);ko(Q.athena(d,o),-640,-546,I)}
   else{const s=Q.yesilova(d,o);ko(Q.zemin(d.zemin,o,'#cdb78f','#c8b189'),-6500,-5700,yer);ko(Q.ilkKoy(d,o),-6500,-6001);ko(s.ev,-6000,-5700);ko(s.av,-6000,-5700)}
   durum()}catch(e){console.warn(e);orenV[k]=0;orenD=null}}}
 m.on('moveend',oren);

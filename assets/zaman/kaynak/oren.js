@@ -59,3 +59,10 @@ export function yesilova(d,o){const T=new Top(),E=new Yigin(),Z=[],G=[...d.ev];f
    {const[u,v]=k(0,-dd/2-.03);T.kutu(u,v,z+.5,1.05,.16,1.6,'#3a2b1f',q);T.kutu(...k(0,-dd/2-.55),z-.4,1.5,.8,.7,'#a8a198',q);T.kutu(...k(0,-dd/2-.04),z+2.1,1.4,.2,.16,'#7c5b38',q)}}
  avlu(T,d.av,o);return{ev:zt(E,Z),av:T.bit()}}
 export function ilkKoy(d,o){const T=new Top();d.ku.forEach(([x,y,z,a,b,q,dort],i)=>{const X=x+o[0],Y=y+o[1],r=['#b79a63','#c2a66e','#a98d57'][i%3],s=SAZ[i%3];kulube(T,X,Y,z+.25,dort?b*.95:b,dort?a*1.05:a,q,1.75,r,s,dort?4:11)});avlu(T,d.av.filter((_,i)=>i%2==0),o,0);return T.bit()}
+/* Tunc Cagi koyu: tas temelli, kerpic duvarli, uzun dikdortgen bitisik evler; damlar temsili */
+export function tuncKoy(d,o){const T=new Top(),E=new Yigin(),Z=[];d.tk.forEach(([x_,y_,z,w,l,q])=>{const x=x_+o[0],y=y_+o[1],c=Math.cos(q),s=Math.sin(q),k=(u,v)=>[x+u*c-v*s,y+u*s+v*c],kr=(a,b)=>[k(-a,-b),k(a,-b),k(a,b),k(-a,b)],h=h_(x,y),r=[K,K2,K3,'#c4a07a'][Math.floor(h*3.99)],R=kr(w/2,l/2),I=[...kr(w/2-.4,l/2-.4)],H=z+3+h*.5;
+  E.duvar(R,z-2,z+.7,z,TAS2).duvar(R,z+.7,H,z,r).taban(R,[[...I].reverse()],H,K2).taban(I,[],H-.3,DAM[Math.floor(h*97)%4]).duvar([...I].reverse(),H-.3,H,H,K3);while(Z.length<E.P.length/3)Z.push(z);
+  T.zt=z;T.kutu(...k(0,l/2+.03),z+.3,1.05,.16,1.75,'#3a2b1f',q);T.kutu(...k(w*.2,-l*.15),H-.3,.9,.9,.35,'#5a4634',q)});
+ for(const[x,y,z,w,q]of d.td){T.zt=z;T.kutu(x+o[0],y+o[1],z-1.5,w,1,2.9,TAS,q)}
+ d.tk.forEach(([x,y,z,w,l],i)=>{if(i%4)return;const X=x+o[0]+(h_(x,y)-.5)*4,Y=y+o[1]+l/2+4;T.zt=z;T.kub(X,Y,z+.4,.95,'#b0764a',.85,12);T.kutu(X,Y+.9,z+.45,.55,.3,.5,'#2c211a')});
+ return{ev:zt(E,Z),ek:T.bit()}}
