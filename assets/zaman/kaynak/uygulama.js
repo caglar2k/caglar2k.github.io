@@ -7,10 +7,10 @@ import * as K from './kart.js';
 const Q=new URLSearchParams(location.search),YOK=['==',['get','k'],'~'],nid=new Map(N.map(n=>[n.id,n]));
 /* ---- gorunumler ---- */
 const G={...VR.g};
-const KAM={'ol-saat-kulesi':{zoom:18.6,pitch:70,bearing:18},'ol-sari-kisla':{zoom:17.15,pitch:62,bearing:146},'yer-kadifekale':{zoom:16.9,pitch:64,bearing:-52},'yer-tiyatro':{zoom:17,pitch:58,bearing:150},'yer-agora':{zoom:16.7,pitch:58,bearing:150},'ol-liman-kalesi':{zoom:16.4,pitch:58,bearing:120},'ol-kurtulus':{zoom:15.8,pitch:60,bearing:110},'ol-1875':{zoom:14.9,pitch:52,bearing:70},'ol-kordon-dolgu':{zoom:14.7,pitch:48,bearing:60},'ol-pagos':{zoom:14.9,pitch:58,bearing:150}};
+const KAM={'ol-saat-kulesi':{zoom:18.35,pitch:68,bearing:196},'ol-sari-kisla':{zoom:17.15,pitch:62,bearing:146},'yer-kadifekale':{zoom:16.9,pitch:64,bearing:-52},'yer-tiyatro':{zoom:17,pitch:58,bearing:150},'yer-agora':{zoom:16.7,pitch:58,bearing:150},'ol-liman-kalesi':{zoom:16.4,pitch:58,bearing:120},'ol-kurtulus':{zoom:15.8,pitch:60,bearing:110},'ol-1875':{zoom:14.9,pitch:52,bearing:70},'ol-kordon-dolgu':{zoom:14.7,pitch:48,bearing:60},'ol-pagos':{zoom:14.9,pitch:58,bearing:150}};
 let uc=null,ucY=null,ucAc=Q.get('g')!='2b',izle=true,hazir=false,temaS='oto',tema_='',osmOto=true,osmV=1,seciliI=null,hedef='';
 const buyukEkran=()=>innerWidth>900;
-const m=(()=>{try{return new ML.Map({container:'m',style:stil,bounds:G.ege,fitBoundsOptions:{padding:0},minZoom:5.6,maxZoom:20,maxPitch:78,maxBounds:[[23.95,36.4],[29.15,40.4]],attributionControl:false,canvasContextAttributes:{antialias:true},locale:{'Popup.Close':'×'}})}catch(e){hata(en()?'This browser cannot show the map (WebGL2 is needed).':'Bu tarayıcı haritayı gösteremiyor (WebGL2 gerekli).');throw e}})();
+const m=(()=>{try{return new ML.Map({container:'m',style:stil,bounds:G.ege,fitBoundsOptions:{padding:0},minZoom:5.6,maxZoom:20,maxPitch:78,maxBounds:[[23.95,36.4],[29.15,40.4]],attributionControl:false,canvasContextAttributes:{antialias:true},pixelRatio:Math.min(devicePixelRatio||1,2),locale:{'Popup.Close':'×'}})}catch(e){hata(en()?'This browser cannot show the map (WebGL2 is needed).':'Bu tarayıcı haritayı gösteremiyor (WebGL2 gerekli).');throw e}})();
 function hata(s){$('hata').hidden=!s;$('hata').textContent=s||''}
 m.addControl(new ML.NavigationControl({visualizePitch:true,showZoom:!dokun}),'top-right');m.addControl(new ML.AttributionControl({compact:true}),'bottom-right');m.addControl(new ML.ScaleControl({maxWidth:80}),'bottom-right');
 let osmN=0,osmH=0,osmK=0;m.on('data',e=>{if(e.sourceId=='osm'&&e.tile&&e.tile.state=='loaded')osmN++});
@@ -44,7 +44,7 @@ function ciz(kim){const y=S.y;if(kim=='kay'||kim=='oynat'){if(seciliI){seciliI=n
  K.zaman();$('oGeri').disabled=y<=olaySira()[0]._y+1e-5;$('oIleri').disabled=y>=olaySira().at(-1)._y-1e-5;$('dGeri').disabled=Z.donemNo()<=0;$('dIleri').disabled=Z.donemNo()>=DON.length-1;
  if(!hazir)return;if(kim=='kay'||kim=='oynat')donemeGit();temaSec();buzulCiz();
  for(const f of VR.f.features){const p=f.properties,v=p.k=='ova'||gor(p,y);if(onc.get(f.id)!==v){onc.set(f.id,v);m.setFeatureState({source:'eski',id:f.id},{v})}}
- const esik=y>1400?y-(dar()?14:22):y>-3500?y-260:-1e9,yn=VR.n.map((n,i)=>({n,i})).filter(({n})=>(n.t=='yapi'||n.t=='alan'||n.t=='hoyuk')&&gor(n,y)&&n.a>esik).sort((a,b)=>b.n.a-a.n.a),var_=VR.n.map((n,i)=>i).filter(i=>VR.n[i].t!='sondaj'&&gor(VR.n[i],y)),es=VR.e.filter(e=>gor(e,y)).length;
+ const esik=y>1400?y-(dar()?14:22):y>-3500?y-260:-1e9,yn=VR.n.map((n,i)=>({n,i})).filter(({n})=>(n.t=='yapi'||n.t=='alan'||n.t=='hoyuk')&&n.ad!='Saat Kulesi Çeşmeleri'&&gor(n,y)&&n.a>esik).sort((a,b)=>b.n.a-a.n.a),var_=VR.n.map((n,i)=>i).filter(i=>VR.n[i].t!='sondaj'&&gor(VR.n[i],y)),es=VR.e.filter(e=>gor(e,y)).length;
  const im=yn.map(q=>q.i)+'|'+var_.length+'|'+es+'|'+S.dil+'|'+ay.kent+'|'+(uc&&uc.acik());
  if(im!=imza){imza=im;const li=a=>['in',['get','i'],['literal',a]],ts=yn.filter((q,k)=>yn.findIndex(r=>r.n.ad==q.n.ad)==k).slice(0,dar()?3:5).map(q=>q.i);if(y>=1901&&uc&&uc.acik()&&!ts.includes(KU))ts.push(KU);if(gor(VR.n[KI],y)&&uc&&uc.acik()&&!ts.includes(KI))ts.push(KI);tabela(ts);
   m.setFilter('binap',li(var_));m.setFilter('binap-c',li(var_));m.setFilter('binap-y',li(ts));m.setFilter('yapi',['all',li(var_),['!=',['get','t'],'alan']]);m.setFilter('yapi-ad',li(var_.filter(i=>!ts.includes(i))));
@@ -68,6 +68,8 @@ function ucDurum(){const c=m.getCenter(),yer=c.lng>26.72&&c.lng<27.5&&c.lat>38.2
 const ucDugme=()=>{$('ucB').setAttribute('aria-pressed',ucAc);$('ucB').title=ucAc?(en()?'Flat view':'Düz görünüm'):(en()?'Tilted 3D view':'Eğik 3B görünüm')};
 $('ucB').onclick=async()=>{ucAc=!ucAc;ucDugme();if(!ucAc){m.easeTo(ucus({pitch:0,bearing:0},900));ucDurum();return}const c=m.getCenter(),z=m.getZoom();if(z<13.2||!(c.lng>26.95&&c.lng<27.3&&c.lat>38.35&&c.lat<38.5))m.flyTo(ucus({center:[27.1335,38.4190],zoom:14.7,pitch:56,bearing:75,padding:pay()},2300));else m.easeTo(ucus({pitch:56,bearing:m.getBearing()||60},1100));ucYukle().then?.(ucDurum)};
 m.on('moveend',()=>{ucDurum();tabYer()});m.on('zoom',()=>{if(ucAc&&!ucY&&m.getZoom()>13)ucDurum()});
+/* yavas aygit: hareket sirasinda kare 45 ms'yi gecerse once golge, sonra agaclar kapanir */
+{let t0=0,D=[];m.on('render',()=>{const t=performance.now(),d=t-t0;t0=t;if(!uc||!uc.acik()||!m.isMoving()||d>400)return;D.push(d);if(D.length<24)return;const o=D.sort((a,b)=>a-b)[12];D=[];if(o<45||document.hidden)return;for(const k of['golge','agac'])if($('a_'+k).checked&&!$('a_'+k).elle){$('a_'+k).checked=false;uc[k](false);return}})}
 /* ---- tabelalar ---- */
 const tb=new Map(),KU=VR.n.findIndex(n=>n.ad=='Saat Kulesi'),KI=VR.n.findIndex(n=>n.ad=='Sarı Kışla');let tbS=0;
 const NID={'Saat Kulesi':'ol-saat-kulesi','Sarı Kışla':'ol-sari-kisla','Agora':'yer-agora','Tiyatro':'yer-tiyatro','Kadifekale (Pagos)':'yer-kadifekale','Kadifekale iç kale':'yer-kadifekale','Liman Kalesi':'ol-liman-kalesi','Bayraklı Höyüğü':'ol-eski-smyrna','Yeşilova Höyüğü':'ol-yesilova'};
@@ -100,7 +102,7 @@ function yerler(){$('yerL').innerHTML=YER.map(y=>`<button data-g="${y[0]}">${y[e
 $('yerP').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(dar())pan();if(b.dataset.g){izle=false;gorunum(b.dataset.g)}else{if(!ucAc){ucAc=true;ucDugme()}sec(b.dataset.id)}};
 $('osmA').oninput=()=>{osmOto=false;osmV=$('osmA').value/100;osmCiz()};$('osmOto').onchange=e=>{osmOto=e.target.checked;osmCiz()};
 for(const k of['kent','simdi','hepsi'])$('a_'+k).onchange=e=>{ay[k]=e.target.checked;imza=yazi='';ciz('son');if(k=='hepsi'&&ay.hepsi)gorunum('smyrna')};
-$('a_kisi').onchange=e=>Z.kisiler(e.target.checked);$('a_agac').onchange=e=>uc&&uc.agac(e.target.checked);$('a_golge').onchange=e=>uc&&uc.golge(e.target.checked);
+$('a_kisi').onchange=e=>Z.kisiler(e.target.checked);for(const k of['agac','golge'])$('a_'+k).onchange=e=>{e.target.elle=1;uc&&uc[k](e.target.checked)};
 document.querySelectorAll('#temaS button').forEach(b=>b.onclick=async()=>{temaS=b.dataset.m;if(temaS=='dogal'&&!uc)await ucYukle();tema_='';temaSec();ciz('son')});
 $('ab').oninput=()=>{const v=+$('ab').value;$('abY').textContent=v.toLocaleString(S.dil)+'×';if(uc)uc.abarti(v)};
 const sa=k=>String(Math.floor(k/60)).padStart(2,'0')+':'+String(Math.floor(k%60)).padStart(2,'0');$('saat').oninput=()=>{const v=+$('saat').value;$('saatY').textContent=sa(v);if(uc){uc.ayar.saat=v;uc.isik()}};
