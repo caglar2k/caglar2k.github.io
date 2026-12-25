@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr" data-lang="tr" data-v="202612251600">
+<html lang="tr" data-lang="tr" data-v="202612251800">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>İzmir Zaman Haritası</title>
@@ -8,8 +8,8 @@
 <meta name="color-scheme" content="light dark"><meta name="theme-color" content="#fafaf6" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#152730" media="(prefers-color-scheme:dark)"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="manifest" href="assets/zaman/uygulama.webmanifest"><link rel="icon" href="assets/zaman/simge-192.png"><link rel="apple-touch-icon" href="assets/zaman/simge-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Source+Sans+3:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="assets/kiyi-zaman/maplibre-gl.css"><link rel="stylesheet" href="assets/zaman/uygulama.css?v=202612251600">
-<link rel="preload" href="assets/zaman/veri.json?v=202612251600" as="fetch" crossorigin><link rel="preload" href="assets/zaman/icerik/icerik.json?v=202612251600" as="fetch" crossorigin><link rel="modulepreload" href="assets/kiyi-zaman/maplibre-gl.mjs"><link rel="modulepreload" href="assets/zaman/u/chunk-OPCE5FQ6.js"><link rel="modulepreload" href="assets/zaman/u/chunk-TJBX737N.js">
+<link rel="stylesheet" href="assets/kiyi-zaman/maplibre-gl.css"><link rel="stylesheet" href="assets/zaman/uygulama.css?v=202612251800">
+<link rel="preload" href="assets/zaman/veri.json?v=202612251800" as="fetch" crossorigin><link rel="preload" href="assets/zaman/icerik/icerik.json?v=202612251800" as="fetch" crossorigin><link rel="modulepreload" href="assets/kiyi-zaman/maplibre-gl.mjs"><link rel="modulepreload" href="assets/zaman/u/chunk-OPCE5FQ6.js"><link rel="modulepreload" href="assets/zaman/u/chunk-TJBX737N.js">
 </head>
 <body>
 <main id="sahne">
@@ -20,9 +20,9 @@
 <section class="pan" id="yerP" hidden aria-label="Yerler" data-al="Places"><h2 data-en="Areas">Bölgeler</h2><div class="ls" id="yerL"></div><h2 data-en="3D models">3B modeller</h2><div class="ls" id="yerM"></div></section>
 <section class="pan" id="katP" hidden aria-label="Katmanlar" data-al="Layers"><h2 data-en="Look of the ground">Zeminin görünümü</h2><div class="sg" id="temaS"><button data-m="oto" data-en="Auto">Otomatik</button><button data-m="harita" data-en="Map">Harita</button><button data-m="dogal" data-en="Natural">Doğal</button></div>
 <div class="kay2"><label for="osmA" data-en="Today’s city (OpenStreetMap)">Bugünkü kent (OpenStreetMap)</label><b id="osmY"></b><input id="osmA" type="range" min="0" max="100" step="5"></div><label class="sat"><input type="checkbox" id="osmOto" checked> <span data-en="Adjust to the period">Döneme göre kendisi ayarlansın</span></label>
-<h2 data-en="Old map">Eski harita</h2><label class="sat"><input type="checkbox" id="a_plan"> <span data-en="Plan of 1876 (Lamec Saad)">1876 planı (Lamec Saad)</span></label><div class="kay2"><label for="planA" data-en="Opacity of the plan">Planın görünürlüğü</label><b id="planY">%85</b><input id="planA" type="range" min="0" max="100" step="5" value="85"></div>
+<h2 data-en="Old maps">Eski haritalar</h2><label class="sat"><input type="checkbox" id="a_plan76"> <span data-en="Plan of 1876 (Lamec Saad)">1876 planı (Lamec Saad)</span></label><div class="kay2"><label for="planA76" data-en="Opacity">Görünürlük</label><b id="planY76">%85</b><input id="planA76" type="range" min="0" max="100" step="5" value="85"></div><label class="sat"><input type="checkbox" id="a_plan09"> <span data-en="Map of 1909 (Brockhaus)">1909 haritası (Brockhaus)</span></label><div class="kay2"><label for="planA09" data-en="Opacity">Görünürlük</label><b id="planY09">%85</b><input id="planA09" type="range" min="0" max="100" step="5" value="85"></div>
 <h2 data-en="Show">Göster</h2>
-<label class="sat"><input type="checkbox" id="a_ada" checked> <span data-en="City blocks of 1876 (1876–1949)">1876 yapı adaları (1876–1949)</span></label>
+<label class="sat"><input type="checkbox" id="a_ada" checked> <span data-en="Old city blocks (1876–1949)">Eski yapı adaları (1876–1949)</span></label>
 <label class="sat"><input type="checkbox" id="a_kent" checked> <span data-en="Ionian and Aeolian cities">İyon ve Aiol kentleri</span></label><label class="sat"><input type="checkbox" id="a_simdi" checked> <span data-en="Today’s coast">Bugünkü kıyı</span></label><label class="sat"><input type="checkbox" id="a_hepsi"> <span data-en="All old shores of the city">Kentin bütün eski kıyıları</span></label><label class="sat"><input type="checkbox" id="a_kisi" checked> <span data-en="People on the timeline">Zaman çizgisinde kişiler</span></label><label class="sat"><input type="checkbox" id="a_yon" checked> <span data-en="Rulers on the timeline">Zaman çizgisinde yöneticiler</span></label><label class="sat"><input type="checkbox" class="otoZ" checked> <span data-en="Zoom to events and periods automatically">Olaya ve döneme göre otomatik yakınlaş</span></label>
 <details><summary data-en="3D settings">3B ayarları</summary><div class="kay2"><label for="ab" data-en="Vertical exaggeration (3D only)">Yüksekliği abart (yalnız 3B’de)</label><b id="abY">1,5×</b><input id="ab" type="range" min="1" max="4" step="0.25" value="1.5"></div><div class="kay2"><label for="saat" data-en="Sun: hour of day, 21 June">Güneş: günün saati, 21 Haziran</label><b id="saatY">16:40</b><input id="saat" type="range" min="0" max="1435" step="5" value="1000"></div><label class="sat"><input type="checkbox" id="a_agac" checked> <span data-en="Trees">Ağaçlar</span></label><label class="sat"><input type="checkbox" id="a_golge" checked> <span data-en="Shadows">Gölgeler</span></label></details>
 <details open><summary data-en="Signs on the map">Haritadaki işaretler</summary><ul id="lej"></ul></details></section>
@@ -37,5 +37,5 @@
 <div id="kesit"><div id="serit" role="slider" tabindex="0" aria-label="Zaman çizgisi" data-al="Timeline" aria-valuemin="0" aria-valuemax="5000"><div id="ray"><div id="su"></div><div id="kartlar"></div><div id="yon"></div><div id="olaylar"></div><div id="kisiler"></div></div></div><button id="yonA" hidden></button><button id="kisiT" hidden aria-controls="kisiler"></button></div>
 </footer>
 <dialog id="buyukR"><img alt=""></dialog>
-<script type="module" src="assets/zaman/u/uygulama-XLEN3Y5K.js"></script>
+<script type="module" src="assets/zaman/u/uygulama-VDGWMJ47.js"></script>
 </body></html>
