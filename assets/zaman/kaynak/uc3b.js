@@ -61,12 +61,14 @@ function ada(k,J,bas){if(adaV[k])return;adaV[k]=1;
   const ic=([x,y])=>(K.get(Math.floor(x/q)+','+Math.floor(y/q))||[]).some(r=>icte([x,y],r));for(const a of AGC){if(!a.v)continue;const D=[],I=[];for(const v of a.v)(ic(v)?I:D).push(v);a.v=[...D,...I];a.dis=D.length}abarti(AB)}
 for(const[son,g]of adaKur(J,xy,dar()?14:9)){const n=ekle(new M3.Mesh(g,son==1922.72?adaR:adaM),bas,son-.992,{ada:1});n.z=0;n.o.castShadow=n.o.receiveShadow=true;M3.abart(n.o,AB)}durum()}
 /* oren yerleri: Eski Smyrna ve Yesilova; yakinina gelince iner */
-const YR=[['bay',27.1699,38.4646],['yes',27.21396,38.44153]];let orenD=null;const orenV={};
-async function oren(){if(!acik||m.getZoom()<13)return;const c=m.getCenter();for(const[k,lo,la]of YR){if(orenV[k]||Math.hypot((c.lng-lo)*.78,c.lat-la)>.022)continue;orenV[k]=1;
+const YR=[['bay',27.1699,38.4646],['yes',27.21396,38.44153],['san',27.0178,38.4172]];let orenD=null;const orenV={};
+async function oren(){if(!acik||m.getZoom()<13)return;const c=m.getCenter();for(const[k,lo,la]of YR){if(orenV[k]||Math.hypot((c.lng-lo)*.78,c.lat-la)>.022)continue;orenV[k]=1;if(k=='san'){sancak();continue}
  try{const[Q,J]=await(orenD||=Promise.all([import('./oren.js'),fetch(KOK+'oren.json?v='+V).then(r=>{if(!r.ok)throw new Error('oren '+r.status);return r.json()})])),d=J[k],o=xy(d.o),mt=M3.yuzey(),sm=new M3.MeshLambertMaterial({vertexColors:true,side:M3.DoubleSide,transparent:true,opacity:.5}),ko=(g,a,b,ek={},u=mt)=>{const n=ekle(new M3.Mesh(g,u),a,b,{id:k=='bay'?'ol-eski-smyrna':'ol-yesilova',dusuk:1,...ek});n.z=0;n.o.castShadow=!ek.yer;n.o.receiveShadow=true;M3.abart(n.o,AB)},yer={yer:1};
   if(k=='bay'){const s=Q.smyrna(d,o),e=Q.ilkSmyrna(d,o);const t=Q.tuncKoy(d,o),H={id:'ol-bayrakli-hoyuk'},I={id:'ol-iyon-smyrna'};ko(Q.zemin(d.zemin,o,'#cbb48d','#c6ae86'),-3000,-301,yer);ko(t.ev,-3000,-1051,H);ko(t.ek,-3000,-1051,H);ko(e.ku,-1050,-701);ko(e.sur,-850,-701);ko(s.sok,-700,-301,{...yer,...I});ko(s.ev,-700,-301,I);ko(s.sur,-700,-546,I);ko(s.surT,-700,-546,I,sm);ko(Q.athena(d,o),-640,-546,I)}
   else{const s=Q.yesilova(d,o);ko(Q.zemin(d.zemin,o,'#cdb78f','#c8b189'),-6500,-5700,yer);ko(Q.ilkKoy(d,o),-6500,-6001);ko(s.ev,-6000,-5700);ko(s.av,-6000,-5700)}
   durum()}catch(e){console.warn(e);orenV[k]=0;orenD=null}}}
+async function sancak(){try{const[Q,d]=await Promise.all([import('./sancak.js'),fetch(KOK+'sancak.json?v='+V).then(r=>{if(!r.ok)throw new Error('sancak '+r.status);return r.json()})]),[x,y]=xy(d.o),mt=M3.yuzey(),ko=(g,a,b,ek={})=>{const o=new M3.Mesh(g,mt);o.position.set(x,y,0);o.rotation.z=.321;const n=ekle(o,a,b,{id:'ol-sancak-kale',dusuk:1,...ek});n.z=.001;o.castShadow=!ek.yer;o.receiveShadow=true};
+  ko(Q.burun(d),1657,1890,{yer:1});ko(Q.evre1(d),1657,1687.53);ko(Q.evre2(),1691,1828);ko(Q.mescit2(),1691,1777);ko(Q.koy2(d),1691,1828);ko(Q.evre3(),1829,1890);ko(Q.evre4(d),1891,2100);durum()}catch(e){console.warn(e);orenV.san=0}}
 m.on('moveend',oren);
 function durum(){oren();const y=S.y,t=performance.now();DK&&DK.goster(ayar.bina&&y>=1950&&!ayar.plan);binalar();for(const a of AGC)a.o.visible=agacAc&&!ayar.plan&&gor(a,y);adaR.color.set(y>=1922.69?'#ff7d4d':'#ffffff');for(const n of N3){const h=gor(n,y+.001)&&(!n.ada||ayar.ada&&!ayar.plan)&&!(n.bp&&ayar.icPlan)?1:0;if(h!=n.h){n.h=h;n.t=t+(h?Math.random()*250:0);if(h)n.o.visible=true}}gd=true;m.triggerRepaint()}
 const arazi=()=>m.setTerrain(acik&&ayar.arazi!==false?{source:'arazi',exaggeration:AB}:null);
@@ -98,6 +100,6 @@ return{ayar,UC,SK,sec,durum,ada,
  izo(v){if(v==izo)return;izo=v;abarti(v?1:ABk)},doku:()=>DK&&DK.say(),golge(v){golgeAc=v;gd=true;m.triggerRepaint()},agac(v){agacAc=v;DK&&DK.agac(v);durum()},
  bina(v){ayar.bina=v;durum()},
  /* bir yapinin tepesinin ekrandaki y degeri */
- ust(i,c){let z=UC.nz[i]||0,h=2;const n=VR.n[i],u=UC.bp.find(q=>q.i==i);if(!acik)return null;if(n.ad=='Saat Kulesi'){z=SK[2];h=25}else if(n.ad=='Sarı Kışla'){z=SK[2];h=20}else if(u)h=u.y+u.dz+(u.tp=='cami'?14:3);const v=new M3.Vector3(...xy(c));v.z=z*AB+h;v.applyMatrix4(PM);return(1-v.y)/2*m.getContainer().clientHeight},
+ ust(i,c){let z=UC.nz[i]||0,h=2;const n=VR.n[i],u=UC.bp.find(q=>q.i==i);if(!acik)return null;if(n.ad=='Saat Kulesi'){z=SK[2];h=25}else if(n.ad=='Sarı Kışla'){z=SK[2];h=20}else if(n.ad=='Sancak Kale'){z=0;h=13}else if(u)h=u.y+u.dz+(u.tp=='cami'?14:3);const v=new M3.Vector3(...xy(c));v.z=z*AB+h;v.applyMatrix4(PM);return(1-v.y)/2*m.getContainer().clientHeight},
  model:i=>G3[i]};
 }
