@@ -25,7 +25,7 @@ m.on('dragstart',()=>{izle=false});m.on('wheel',()=>{izle=false});
 /* ---- secim ---- */
 function vurgula(n){if(vurgula.m){vurgula.m.remove();vurgula.m=null}if(!n||!n.c||turu(n)[0]=='kent'||KAM[n.id]&&uc)return;const e=document.createElement('div');e.className='nabiz';e.style.setProperty('--r',(OT[turu(n)[1]]||[TUG])[0]);vurgula.m=new ML.Marker({element:e}).setLngLat(n.c).addTo(m)}
 export function sec(id,{zaman=true,buyut=false,hiz}={}){const n=nid.get(id);if(!n)return;seciliI=id;const t=turu(n)[0];
- if(zaman&&(t=='olay'||!gor(n,S.y)))Z.git(t=='olay'?n._y||n.a:t=='kisi'?(n.a+n.b)/2:Math.max(n.a+.01,Math.min(S.y,(n.b||2026)-.01)),{yumusak:true});
+ if(zaman&&(t=='olay'||!gor(n,S.y)))Z.git(t=='olay'?n._y||n.a:t=='kent'?-550:t=='kisi'?(n.a+n.b)/2:Math.max(n.a+.01,Math.min(S.y,(n.b||2026)-.01)),{yumusak:true});
  if(t=='donem')return donem(n);K.ac(n,{buyut});vurgula(n);if(n.c)requestAnimationFrame(()=>yere(n,hiz));adres(id)}
 function donem(d){seciliI=d.id;Z.git(d.a+1e-3,{yumusak:true});K.ac(d);vurgula();izle=true;donemeGit(1);adres(d.id)}
 const adres=id=>{try{const u=new URL(location);u.searchParams.delete('olay');u.searchParams.delete('yil');if(id)u.searchParams.set('olay',id);history.replaceState(null,'',u)}catch(e){}};
@@ -47,7 +47,7 @@ function ciz(kim){const y=S.y;if(kim=='kay'||kim=='oynat'){if(seciliI){seciliI=n
  const esik=y>1400?y-(dar()?14:22):y>-3500?y-260:-1e9,yn=VR.n.map((n,i)=>({n,i})).filter(({n})=>(n.t=='yapi'||n.t=='alan'||n.t=='hoyuk')&&n.ad!='Saat Kulesi Çeşmeleri'&&gor(n,y)&&n.a>esik).sort((a,b)=>b.n.a-a.n.a),var_=VR.n.map((n,i)=>i).filter(i=>VR.n[i].t!='sondaj'&&gor(VR.n[i],y)),es=VR.e.filter(e=>gor(e,y)).length;
  const im=yn.map(q=>q.i)+'|'+var_.length+'|'+es+'|'+S.dil+'|'+ay.kent+'|'+(uc&&uc.acik());
  if(im!=imza){imza=im;const li=a=>['in',['get','i'],['literal',a]],ts=yn.filter((q,k)=>yn.findIndex(r=>r.n.ad==q.n.ad)==k).slice(0,dar()?3:5).map(q=>q.i);if(y>=1901&&uc&&uc.acik()&&!ts.includes(KU))ts.push(KU);if(gor(VR.n[KI],y)&&uc&&uc.acik()&&!ts.includes(KI))ts.push(KI);tabela(ts);
-  m.setFilter('binap',li(var_));m.setFilter('binap-c',li(var_));m.setFilter('binap-y',li(ts));m.setFilter('yapi',['all',li(var_),['!=',['get','t'],'alan']]);m.setFilter('yapi-ad',li(var_.filter(i=>!ts.includes(i))));
+  m.setFilter('binap',li(var_));m.setFilter('binap-c',li(var_));m.setFilter('binap-y',li(ts));m.setFilter('yapi',['all',li(var_),['!=',['get','t'],'alan']]);m.setFilter('yapi-ad',li(var_.filter(i=>!ts.includes(i)&&VR.n[i].ad!='Saat Kulesi Çeşmeleri')));
   const z=['all',['>=',['zoom'],['get','z0']],['<',['zoom'],['get','z1']],['<=',['get','a'],y],['>=',['+',['get','b'],.99],y]];m.setFilter('yer',z);m.setFilter('yer-nk',['all',z,['==',['get','n'],1]]);
   const kf=ay.kent?['all',['<=',['get','a'],y],['>=',['get','b'],y]]:YOK;m.setFilter('kent-n',kf);m.setFilter('kent-ad',kf)}
  const li2=[yuv(y),ay.hepsi,ay.simdi,S.dil].join();if(li2!=yazi){yazi=li2;const g=['all',['<=',['get','a'],y],['>=',['+',['get','b'],.99],y]],sm=ay.simdi&&y<1997&&y>-7000;m.setFilter('kk-ad',['any',...(ay.hepsi?[FK('kka')]:[]),['all',['in',['get','k'],['literal',['kka','kkb']]],g]]);m.setFilter('dere-ad',['all',FK('dere'),['<=',['get','z'],['zoom']],g]);m.setFilter('bk-ad',sm?FK('bk'):YOK);m.setFilter('kemer-ad',['all',FK('hatad'),g]);m.setFilter('tara-ad',['all',FK('tara-ad'),g]);
