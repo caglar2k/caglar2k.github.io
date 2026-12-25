@@ -1,7 +1,7 @@
 // Sayfadaki 3B modeller: Saat Kulesi ayrintili, digerleri yapi turunu anlatan semalar. Birim metre, z yukari.
-import {BufferGeometry,Float32BufferAttribute,BoxGeometry,CylinderGeometry,SphereGeometry,ExtrudeGeometry,Shape,Path,Color,Mesh,Group,Scene,Camera,Matrix4,WebGLRenderer,HemisphereLight,DirectionalLight,MeshStandardMaterial,MeshLambertMaterial,CanvasTexture,RepeatWrapping,SRGBColorSpace,PlaneGeometry,CircleGeometry,LatheGeometry,Vector2,InstancedMesh,Raycaster,Vector3,DoubleSide,ShadowMaterial,PCFShadowMap} from 'three';
+import {BufferGeometry,Float32BufferAttribute,BoxGeometry,CylinderGeometry,SphereGeometry,ExtrudeGeometry,Shape,Path,Color,Mesh,Group,Scene,Camera,Matrix4,WebGLRenderer,HemisphereLight,DirectionalLight,MeshStandardMaterial,MeshLambertMaterial,CanvasTexture,RepeatWrapping,SRGBColorSpace,PlaneGeometry,CircleGeometry,LatheGeometry,Vector2,InstancedMesh,Raycaster,Vector3,DoubleSide,ShadowMaterial,PCFShadowMap,Plane} from 'three';
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-export {Mesh,Group,Scene,Camera,Matrix4,WebGLRenderer,HemisphereLight,DirectionalLight,MeshLambertMaterial,Raycaster,Vector3,DoubleSide,ShadowMaterial,PCFShadowMap,BufferGeometry,Float32BufferAttribute};
+export {Mesh,Group,Scene,Camera,Matrix4,WebGLRenderer,HemisphereLight,DirectionalLight,MeshLambertMaterial,Raycaster,Vector3,DoubleSide,ShadowMaterial,PCFShadowMap,Plane,BufferGeometry,Float32BufferAttribute};
 const PI=Math.PI;
 // parca toplayici: her geometriye renk verip tek agda birlestirir
 export class Top{constructor(){this.g=[];this.zt=0}
@@ -163,4 +163,11 @@ export function sariKisla(kapi=1){const T=new Top(),D='#e3c47e',D0='#d2a75a',B='
   // yuvarlak alinlik
   {const q=new Shape();q.moveTo(-5.2,0);q.lineTo(-5.2,.6);q.quadraticCurveTo(-3.6,.8,-3,2);q.absarc(0,2,3,PI,0,true);q.quadraticCurveTo(3.6,.8,5.2,.6);q.lineTo(5.2,0);T.ek(new ExtrudeGeometry(q,{depth:.9,bevelEnabled:false,curveSegments:14}).rotateX(PI/2).translate(c,y+.6,h+1.8),'#e6cf97')}
   T.ek(new CylinderGeometry(1.5,1.5,.3,22).rotateX(0).translate(0,0,0).translate(c,y-.4,h+3.9),B)}
+ return T.bit()}
+
+/* ---- Duz (2B) gorunumun suru: eski haritalardaki gibi kalin, mazgalli, zemini duz. L: [x,y] metre ---- */
+export function surDuz(L,{h=13,w=8,adim=9,r='#c98f62',r2='#a96f47',kesik=0}={}){const T=new Top();T.zt=0;let s=0;const D=kesik?34:1e9,B=kesik?20:0;
+ for(let i=0;i+1<L.length;i++){const p=L[i],q=L[i+1],u=Math.hypot(q[0]-p[0],q[1]-p[1]);if(u<.05)continue;const a=Math.atan2(q[1]-p[1],q[0]-p[0]),c=Math.cos(a),n=Math.sin(a),at=t=>[p[0]+c*t,p[1]+n*t];
+  let t=0;while(t<u-1e-6){const f=(s+t)%(kesik?D+B:1e9),dolu=f<D,k=Math.min(u-t,Math.max(.01,(dolu?D-f:D+B-f)));if(dolu){const[x,y]=at(t+k/2);T.kutu(x,y,0,k+(kesik?0:w*.7),w,h,r,a)}t+=k}
+  for(let m=Math.ceil(s/adim)*adim;m<s+u;m+=adim){if(kesik&&m%(D+B)>D-3)continue;const[x,y]=at(m-s);for(const e of[-1,1])T.kutu(x-n*e*(w/2-1),y+c*e*(w/2-1),h,adim*.5,2,3.4,r2,a)}s+=u}
  return T.bit()}
