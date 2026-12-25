@@ -1,11 +1,11 @@
 // Sayfadaki 3B modeller: Saat Kulesi ayrintili, digerleri yapi turunu anlatan semalar. Birim metre, z yukari.
-import {BufferGeometry,Float32BufferAttribute,BoxGeometry,CylinderGeometry,SphereGeometry,ExtrudeGeometry,Shape,Path,Color,Mesh,Group,Scene,Camera,Matrix4,WebGLRenderer,HemisphereLight,DirectionalLight,MeshStandardMaterial,MeshLambertMaterial,CanvasTexture,RepeatWrapping,SRGBColorSpace,PlaneGeometry,CircleGeometry,LatheGeometry,Vector2,InstancedMesh,Raycaster,Vector3,DoubleSide,ShadowMaterial,PCFShadowMap,Plane} from 'three';
+import {ShapeUtils,BufferGeometry,Float32BufferAttribute,BoxGeometry,CylinderGeometry,SphereGeometry,ExtrudeGeometry,Shape,Path,Color,Mesh,Group,Scene,Camera,Matrix4,WebGLRenderer,HemisphereLight,DirectionalLight,MeshStandardMaterial,MeshLambertMaterial,CanvasTexture,RepeatWrapping,SRGBColorSpace,PlaneGeometry,CircleGeometry,LatheGeometry,Vector2,InstancedMesh,Raycaster,Vector3,DoubleSide,ShadowMaterial,PCFShadowMap} from 'three';
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-export {Mesh,Group,Scene,Camera,Matrix4,WebGLRenderer,HemisphereLight,DirectionalLight,MeshLambertMaterial,Raycaster,Vector3,DoubleSide,ShadowMaterial,PCFShadowMap,Plane,BufferGeometry,Float32BufferAttribute};
+export {Mesh,Group,Scene,Camera,Matrix4,WebGLRenderer,HemisphereLight,DirectionalLight,MeshLambertMaterial,Raycaster,Vector3,DoubleSide,ShadowMaterial,PCFShadowMap,BufferGeometry,Float32BufferAttribute};
 const PI=Math.PI;
 // parca toplayici: her geometriye renk verip tek agda birlestirir
 export class Top{constructor(){this.g=[];this.zt=0}
- ek(g,r){g=g.index?g.toNonIndexed():g;g.deleteAttribute('uv');const n=g.attributes.position.count,c=new Color(r),a=new Float32Array(n*3);for(let i=0;i<n;i++)a.set([c.r,c.g,c.b],i*3);g.setAttribute('color',new Float32BufferAttribute(a,3));g.setAttribute('zt',new Float32BufferAttribute(this.zt===null?Float32Array.from({length:n},(_,i)=>g.attributes.position.getZ(i)):new Float32Array(n).fill(this.zt),1));this.g.push(g);return this}
+ ek(g,r){g=g.index?g.toNonIndexed():g;g.deleteAttribute('uv');const n=g.attributes.position.count,c=new Color(r),a=new Float32Array(n*3);for(let i=0;i<n;i++)a.set([c.r,c.g,c.b],i*3);g.setAttribute('color',new Float32BufferAttribute(a,3));g.setAttribute('zt',new Float32BufferAttribute(this.zt===null?Float32Array.from({length:n},(_,i)=>g.attributes.position.getZ(i)):new Float32Array(n).fill(this.zt),1));g.setAttribute('p3',new Float32BufferAttribute(new Float32Array(n*3),3));this.g.push(g);return this}
  kutu(x,y,z,w,d,h,r,a=0){return this.ek(new BoxGeometry(w,d,h).translate(0,0,h/2).rotateZ(a).translate(x,y,z),r)}
  // n kenarli prizma; rA alt, rU ust yaricap (kenar ortasina)
  pr(x,y,z,rA,rU,h,n,r,a=0){const k=n<16?1/Math.cos(PI/n):1;return this.ek(new CylinderGeometry(rU*k,rA*k,h,n,1).rotateX(PI/2).rotateZ((n%2?0:PI/n)+PI/2+a).translate(x,y,z+h/2),r)}
@@ -61,15 +61,37 @@ export function saatKulesi(){const G=new Group(),T=new Top(),T2='#f2eee3',T1='#e
 /* ---- tarihi yapilar: taban OSM siniri, yukseklik ve cati yapi turune gore sema ---- */
 const RENK={cami:'#2f7d4a',kilise:'#7a4fa3',sinagog:'#2458a6',han:'#c0621c',hamam:'#168a8f',cesme:'#4aa3df',kamu:'#a58100',ticaret:'#9a5470',antik:'#a2391f',anit:'#3b4a52'};
 const ac=(r,k)=>'#'+new Color(r).lerp(new Color('#fff8ea'),k).getHexString();
-export function yapi(b){const T=new Top(),r=RENK[b.tp]||'#a2391f',d=4+b.dz,s=new Shape();b.p[0].forEach((p,i)=>i?s.lineTo(...p):s.moveTo(...p));b.p.slice(1).forEach(q=>{const h=new Path();q.forEach((p,i)=>i?h.lineTo(...p):h.moveTo(...p));s.holes.push(h)});
- const H=b.y+b.dz;T.ek(new ExtrudeGeometry(s,{depth:H+4,bevelEnabled:false}).translate(0,0,-4),ac(r,.8));
- const[mx,my,mr]=b.mr,[uz,en,a]=b.r;
- if(b.tp=='cami'){const R=Math.min(mr*.86,9);T.pr(mx,my,H,R*1.05,R*1.02,1.3,8,ac(r,.25));T.kub(mx,my,H+1.3,R,'#7f8c8c',.8);T.pr(mx,my,H+1.3+R*.8,.12,.05,1.4,6,'#c9a227');
+/* ---- hizli yapi kurucu: duvar, cati ve taban ucgenlerini tek agda toplar.
+   p3 = (pencere sirasi, tabandan yukseklik, duvar yuksekligi); ucuncu deger 0 ise penceresiz ---- */
+const RC=new Map(),renk=r=>{let c=RC.get(r);if(!c){c=new Color(r);RC.set(r,c)}return c};
+export class Yigin{constructor(){this.P=[];this.C=[];this.W=[]}
+ uc3(a,b,c,r,w){this.P.push(a[0],a[1],a[2],b[0],b[1],b[2],c[0],c[1],c[2]);const q=renk(r);for(let i=0;i<3;i++)this.C.push(q.r,q.g,q.b);if(w)this.W.push(...w);else this.W.push(0,0,0,0,0,0,0,0,0)}
+ // halka saat yonunun tersine; z0 alt, z1 ust, zt pencerelerin baslangici, hp pencereli yukseklik
+ duvar(R,z0,z1,zt,r,hp=0,gen=3){for(let i=0;i<R.length;i++){const p=R[i],q=R[(i+1)%R.length],u=Math.hypot(q[0]-p[0],q[1]-p[1]);if(u<.2)continue;const n=u<2.2?0:Math.max(1,Math.round(u/gen)),v=hp&&n?hp:0,a=[p[0],p[1],z0],b=[q[0],q[1],z0],c=[q[0],q[1],z1],d=[p[0],p[1],z1],A=[0,z0-zt,v],B=[n,z0-zt,v],E=[n,z1-zt,v],F=[0,z1-zt,v];this.uc3(a,b,c,r,[...A,...B,...E]);this.uc3(a,c,d,r,[...A,...E,...F])}return this}
+ taban(R,D,z,r){const h=R.map(p=>new Vector2(p[0],p[1])),d=D.map(q=>q.map(p=>new Vector2(p[0],p[1]))),T=[...h,...d.flat()];for(const[a,b,c]of ShapeUtils.triangulateShape(h,d))this.uc3([T[a].x,T[a].y,z],[T[b].x,T[b].y,z],[T[c].x,T[c].y,z],r);return this}
+ kutu(x,y,z,w,d,h,r,a=0){const c=Math.cos(a),s=Math.sin(a),K=[[-w/2,-d/2],[w/2,-d/2],[w/2,d/2],[-w/2,d/2]].map(([X,Y])=>[x+X*c-Y*s,y+X*s+Y*c]);return this.duvar(K,z,z+h,z,r).taban(K,[],z+h,r)}
+ bit(zt=0){const g=new BufferGeometry(),n=this.P.length/3;g.setAttribute('position',new Float32BufferAttribute(this.P,3));g.setAttribute('color',new Float32BufferAttribute(this.C,3));g.setAttribute('p3',new Float32BufferAttribute(this.W,3));g.setAttribute('zt',new Float32BufferAttribute(new Float32Array(n).fill(zt),1));g.computeVertexNormals();return g}}
+const kes=(p,a,b)=>(b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0]);
+// halkayi d kadar iceri al; bozulursa null
+export function iceri(R,d){const n=R.length,O=[];for(let i=0;i<n;i++){const a=R[(i+n-1)%n],b=R[i],c=R[(i+1)%n],u=Math.hypot(b[0]-a[0],b[1]-a[1]),v=Math.hypot(c[0]-b[0],c[1]-b[1]);if(!u||!v)return null;const n1=[-(b[1]-a[1])/u,(b[0]-a[0])/u],n2=[-(c[1]-b[1])/v,(c[0]-b[0])/v],k=1+n1[0]*n2[0]+n1[1]*n2[1];if(k<.25)return null;O.push([b[0]+(n1[0]+n2[0])*d/k,b[1]+(n1[1]+n2[1])*d/k])}
+ for(let i=0;i<n;i++){const j=(i+1)%n;if((O[j][0]-O[i][0])*(R[j][0]-R[i][0])+(O[j][1]-O[i][1])*(R[j][1]-R[i][1])<=0)return null}return O}
+// kiremit cati: dort koseli yapida kirma cati, otekilerde kenarlari egimli cati. Olmazsa false
+export function catiKur(T,R,z,r,eg=.42,en=4){const n=R.length;
+ if(n==4){const U=[0,1,2,3].map(i=>Math.hypot(R[(i+1)%4][0]-R[i][0],R[(i+1)%4][1]-R[i][1])),k=U[0]+U[2]>=U[1]+U[3]?0:1,Q=[0,1,2,3].map(i=>R[(i+k)%4]),L=(U[k]+U[k+2>3?k-2:k+2])/2,B=(U[(k+1)%4]+U[(k+3)%4])/2;for(let i=0;i<4;i++)if(kes(Q[(i+2)%4],Q[i],Q[(i+1)%4])<=0)return false;
+  const h=Math.min(B/2*eg,en),m1=[(Q[1][0]+Q[2][0])/2,(Q[1][1]+Q[2][1])/2],m0=[(Q[0][0]+Q[3][0])/2,(Q[0][1]+Q[3][1])/2],t=Math.min(.48,B*.5/L),a=[m0[0]+(m1[0]-m0[0])*t,m0[1]+(m1[1]-m0[1])*t,z+h],b=[m1[0]+(m0[0]-m1[0])*t,m1[1]+(m0[1]-m1[1])*t,z+h],q=Q.map(p=>[p[0],p[1],z]);
+  T.uc3(q[0],q[1],b,r);T.uc3(q[0],b,a,r);T.uc3(q[1],q[2],b,r);T.uc3(q[2],q[3],a,r);T.uc3(q[2],a,b,r);T.uc3(q[3],q[0],a,r);return true}
+ if(n>14)return false;let I=null,d=en;for(const k of[4.2,2.8,1.7]){I=iceri(R,k);if(I){d=k;break}}if(!I)return false;const h=d*eg;for(let i=0;i<n;i++){const j=(i+1)%n,a=[...R[i],z],b=[...R[j],z],c=[...I[j],z+h],e=[...I[i],z+h];T.uc3(a,b,c,r);T.uc3(a,c,e,r)}T.taban(I,[],z+h,r);return true}
+/* tarihi yapilar: taban OSM siniri; duvar ve cati gercege yakin renkte, sacak alti seridi yapi turunun renginde */
+const DOGAL={cami:['#ebe3d2','#b9bcb6',4],kilise:['#ead9bd','#b9603f',4.5],sinagog:['#efe4cd','#bb6343',3.6],han:['#d8bf97','#b85c3b',3.6],hamam:['#cdb999','#a9a196',0],cesme:['#ece6d8','#8a9492',0],kamu:['#efd9a0','#b95f3f',3.4],ticaret:['#ecdccb','#bd6544',3.2],anit:['#e6e0d2','#c9c1b0',0]};
+export function yapi(b){const T=new Top(),Y=new Yigin(),r=RENK[b.tp]||'#a2391f',[dr,cr,gen]=DOGAL[b.tp]||['#e6d8bd','#b9603f',3.4],don=(q,s)=>{q=q.slice();const f=q[0],l=q[q.length-1];if(Math.hypot(f[0]-l[0],f[1]-l[1])<.05)q.pop();let a=0;for(let i=0,j=q.length-1;i<q.length;j=i++)a+=q[j][0]*q[i][1]-q[i][0]*q[j][1];return a*s<0?q.reverse():q},R=don(b.p[0],1),D=b.p.slice(1).map(q=>don(q,-1));
+ const H=b.y+b.dz,sr=Math.min(.9,b.y*.12),[mx,my,mr]=b.mr,[uz,en,a]=b.r,cati=!['cami','hamam','cesme','anit'].includes(b.tp);
+ for(const q of[R,...D]){Y.duvar(q,-4,H-sr,b.dz,dr,gen?b.y-sr:0,gen||3);Y.duvar(q,H-sr,H,0,r)}
+ const kc=cati&&!D.length&&catiKur(Y,R,H,cr,.45,5);if(!kc)Y.taban(R,D,H,cati?cr:b.tp=='cami'?'#c9cac3':cr);T.g.push(Y.bit(0));
+ if(b.tp=='cami'){const R=Math.min(mr*.86,9);T.pr(mx,my,H,R*1.06,R*1.03,R*.22+.6,16,'#e2d9c6');T.kub(mx,my,H+R*.22+.6,R,'#7d8c8f',.82,28);T.pr(mx,my,H+R*1.04+.5,.14,.05,1.5,6,'#c9a227');
   // minare: siniri en uzak koseye yakin
-  const k=b.p[0].reduce((q,p)=>{const u=Math.hypot(p[0]-mx,p[1]-my);return u>q[0]?[u,p]:q},[0,null]),t=Math.max(0,1-1.6/k[0]),X=mx+(k[1][0]-mx)*t,Y=my+(k[1][1]-my)*t,h=Math.max(19,H+R+9);T.pr(X,Y,0,1.5,1.4,H+1,8,ac(r,.6));T.pr(X,Y,H+1,1,.85,h-H-1,12,'#efe9da');T.pr(X,Y,h-2.6,.95,1.5,.6,12,'#dccfb0');T.pr(X,Y,h-2,1.5,1.5,.7,12,'#efe9da');T.pr(X,Y,h,.95,.02,4.2,12,'#5d6f73')}
- else if(b.tp=='hamam'){const R=Math.min(mr*.6,4.5);T.pr(mx,my,H,R*1.05,R,.6,8,ac(r,.3));T.kub(mx,my,H+.6,R,'#9b938a',.75);T.pr(mx,my,H+.5+R*.75,.35,.3,.6,8,'#efe9da')}
- else if(b.tp=='kilise'){const n=[-Math.sin(a),Math.cos(a)],R=Math.min(en*.36,mr*.75),L=uz*.7;const c=new Shape();c.moveTo(-R,0);c.lineTo(R,0);c.lineTo(0,R*.8);T.ek(new ExtrudeGeometry(c,{depth:L,bevelEnabled:false}).translate(0,0,-L/2).rotateX(PI/2).rotateZ(a+PI/2).translate(mx,my,H),'#b0603f');T.kutu(mx,my,H,3,3,8,ac(r,.6),a);T.pr(mx,my,H+8,2.1,.03,3.6,4,'#b0603f',a-PI/4+PI/4);T.kutu(mx,my,H+11.4,.18,.18,1.7,'#3a3a36');T.kutu(mx,my,H+12.3,1,.18,.18,'#3a3a36',a)}
- else if(b.tp!='cesme'&&b.tp!='anit'){const g=new ExtrudeGeometry(s,{depth:.5,bevelEnabled:false}).translate(0,0,H);T.ek(g,b.tp=='han'?'#b0603f':ac(r,.15))}
+  const k=b.p[0].reduce((q,p)=>{const u=Math.hypot(p[0]-mx,p[1]-my);return u>q[0]?[u,p]:q},[0,null]),t=Math.max(0,1-1.6/k[0]),X=mx+(k[1][0]-mx)*t,Y=my+(k[1][1]-my)*t,h=Math.max(19,H+R+9);T.pr(X,Y,0,1.5,1.4,H+1,8,'#e2d9c6');T.pr(X,Y,H+1,1,.85,h-H-1,16,'#f1ebde');T.pr(X,Y,h-2.6,.95,1.5,.6,16,'#d9cdb2');T.pr(X,Y,h-2,1.5,1.5,.7,16,'#f1ebde');T.pr(X,Y,h-1.3,.8,.75,3,12,'#f1ebde');T.pr(X,Y,h+1.7,.95,.02,4.2,16,'#5d6f73');T.pr(X,Y,h+5.8,.09,.03,.9,6,'#c9a227')}
+ else if(b.tp=='hamam'){const R=Math.min(mr*.6,4.5);T.pr(mx,my,H,R*1.05,R,.6,12,'#b9a98c');T.kub(mx,my,H+.6,R,'#a59d92',.75);T.pr(mx,my,H+.5+R*.75,.35,.3,.6,8,'#efe9da')}
+ else if(b.tp=='kilise'){const L=uz*.7,R=Math.min(en*.36,mr*.75);T.kutu(mx,my,H,3,3,9,dr,a);T.pr(mx,my,H+9,2.1,.03,3.6,4,'#b0603f',a);T.kutu(mx,my,H+12.4,.18,.18,1.7,'#3a3a36');T.kutu(mx,my,H+13.3,1,.18,.18,'#3a3a36',a)}
  return T.bit()}
 /* ---- surlar ve antik alanlar: c = [x,y,z] metre dizisi ---- */
 export function duvar(L,{h=8,w=3,r='#c98f62',kesik=0,dis=1,T=new Top()}={}){for(let i=0;i+1<L.length;i++){if(kesik&&i%3==2)continue;const[p,q]=[L[i],L[i+1]],u=Math.hypot(q[0]-p[0],q[1]-p[1]),a=Math.atan2(q[1]-p[1],q[0]-p[0]),z=Math.min(p[2],q[2]),H=h+Math.abs(p[2]-q[2])*.7;T.zt=z;if(u<.3)continue;const X=(p[0]+q[0])/2,Y=(p[1]+q[1])/2;T.kutu(X,Y,z-3,u+(kesik?0:w*.5),w,H+3,r,a);if(dis)for(let k=0;k<Math.floor(u/2.6);k++){const t=(k+.5)*2.6-u/2;for(const s of[-1,1])T.kutu(X+Math.cos(a)*t-Math.sin(a)*s*(w/2-.35),Y+Math.sin(a)*t+Math.cos(a)*s*(w/2-.35),z+H,1.4,.7,1.3,r,a)}}return T.bit()}
@@ -165,9 +187,14 @@ export function sariKisla(kapi=1){const T=new Top(),D='#e3c47e',D0='#d2a75a',B='
   T.ek(new CylinderGeometry(1.5,1.5,.3,22).rotateX(0).translate(0,0,0).translate(c,y-.4,h+3.9),B)}
  return T.bit()}
 
-/* ---- Duz (2B) gorunumun suru: eski haritalardaki gibi kalin, mazgalli, zemini duz. L: [x,y] metre ---- */
-export function surDuz(L,{h=13,w=8,adim=9,r='#c98f62',r2='#a96f47',kesik=0}={}){const T=new Top();T.zt=0;let s=0;const D=kesik?34:1e9,B=kesik?20:0;
- for(let i=0;i+1<L.length;i++){const p=L[i],q=L[i+1],u=Math.hypot(q[0]-p[0],q[1]-p[1]);if(u<.05)continue;const a=Math.atan2(q[1]-p[1],q[0]-p[0]),c=Math.cos(a),n=Math.sin(a),at=t=>[p[0]+c*t,p[1]+n*t];
-  let t=0;while(t<u-1e-6){const f=(s+t)%(kesik?D+B:1e9),dolu=f<D,k=Math.min(u-t,Math.max(.01,(dolu?D-f:D+B-f)));if(dolu){const[x,y]=at(t+k/2);T.kutu(x,y,0,k+(kesik?0:w*.7),w,h,r,a)}t+=k}
-  for(let m=Math.ceil(s/adim)*adim;m<s+u;m+=adim){if(kesik&&m%(D+B)>D-3)continue;const[x,y]=at(m-s);for(const e of[-1,1])T.kutu(x-n*e*(w/2-1),y+c*e*(w/2-1),h,adim*.5,2,3.4,r2,a)}s+=u}
- return T.bit()}
+/* pencere cizen yuzey: p3 niteligi olmayan aglarda etkisizdir */
+export function yuzey(ek={}){const M=new MeshLambertMaterial({vertexColors:true,side:DoubleSide,...ek});M.onBeforeCompile=s=>{
+ s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec3 p3;varying vec3 vP;').replace('#include <begin_vertex>','#include <begin_vertex>\nvP=p3;');
+ s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vP;').replace('#include <color_fragment>',`#include <color_fragment>
+ if(vP.z>.5){float f=vP.y/3.1,wx=fwidth(vP.x),wy=fwidth(f),k=floor(f),x=fract(vP.x),y=fract(f);
+  float a=smoothstep(.27-wx,.27+wx,x)*(1.-smoothstep(.73-wx,.73+wx,x))*smoothstep(.26-wy,.26+wy,y)*(1.-smoothstep(.8-wy,.8+wy,y));
+  a=mix(a,.25,smoothstep(.3,.8,max(wx,wy)));
+  float ic=step(0.,f)*step(vP.y,vP.z-.35);
+  vec3 cam=mix(vec3(.10,.15,.19),vec3(.22,.30,.36),fract(sin(dot(vec2(floor(vP.x),k),vec2(12.99,78.2)))*43758.5));
+  diffuseColor.rgb=mix(diffuseColor.rgb,cam,a*ic*.82);
+  diffuseColor.rgb*=mix(.8,1.,smoothstep(-.5,5.,vP.y));}`)};return M}
