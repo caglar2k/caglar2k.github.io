@@ -19,7 +19,7 @@ export async function kur(m){
  let im='';const go=(l,v)=>m.setLayoutProperty(l,'visibility',v?'visible':'none');
  /* y: yil, plan: katman acik, op: saydamlik, ada: adalar istendi, uc: 3B sahne acik */
  function ciz({y,plan,op,ada,uc}){const d=y>=1876&&y<1950&&ada,i=[d&&Math.floor(y*50),plan,op,uc,S.dil].join();if(i==im)return;im=i;
-  if(plan&&!m.getSource('p76')){m.addSource('p76',{type:'raster',tiles:[KOK+'1876/k/{z}/{x}/{y}.webp?v='+V],tileSize:512,minzoom:13,maxzoom:17,bounds:B,attribution:'Plan de Smyrne, Lamec Saad, 1876'});m.addLayer({id:'p76',type:'raster',source:'p76',minzoom:11.5,paint:{'raster-fade-duration':120}},'ada')}
+  if(plan&&!m.getSource('p76')){m.addSource('p76',{type:'raster',tiles:[KOK+'1876/k/{z}/{x}/{y}.webp?v='+V],tileSize:512,minzoom:11,maxzoom:17,bounds:B,attribution:'Plan de Smyrne, Lamec Saad, 1876'});m.addLayer({id:'p76',type:'raster',source:'p76',minzoom:11.5,paint:{'raster-fade-duration':120}},'ada')}
   if(m.getLayer('p76')){go('p76',plan);m.setPaintProperty('p76','raster-opacity',op)}
   go('ada',d&&!plan&&!uc);if(d)m.setFilter('ada',['>',['get','s'],y]);const s=d||plan;for(const l of['s76-c','s76-ad'])go(l,s);for(const l of['y76','y76-ad'])go(l,plan);
   const k=['get',en()?'en':'tr'];m.setLayoutProperty('s76-ad','text-field',k);m.setLayoutProperty('y76-ad','text-field',k)}
